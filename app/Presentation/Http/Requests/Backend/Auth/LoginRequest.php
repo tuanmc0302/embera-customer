@@ -18,7 +18,7 @@ class LoginRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'email' => ['required', 'email'],
+            'username' => ['required', 'string'],
             'password' => ['required', 'string'],
             'remember' => ['nullable', 'boolean'],
         ];
@@ -26,7 +26,7 @@ class LoginRequest extends FormRequest
 
     public function toDto(): BackendLoginData
     {
-        /** @var array{email:string,password:string,remember?:bool} $validated */
+        /** @var array{username:string,password:string,remember?:bool} $validated */
         $validated = $this->validated();
 
         return BackendLoginData::fromArray($validated);

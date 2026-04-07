@@ -11,9 +11,9 @@ class DashboardController extends Controller
     {
         return view('backend.dashboard.index', [
             'stats' => [
-                ['label' => 'Application Layer', 'value' => 'Use case first'],
-                ['label' => 'Auth Guard', 'value' => 'Laravel session'],
-                ['label' => 'UI Stack', 'value' => 'Blade + Tailwind CDN'],
+                ['label' => 'Tầng ứng dụng', 'value' => 'Ưu tiên use case'],
+                ['label' => 'Xác thực', 'value' => 'Phiên đăng nhập Laravel'],
+                ['label' => 'Giao diện', 'value' => 'Blade + Tailwind CDN'],
             ],
         ]);
     }

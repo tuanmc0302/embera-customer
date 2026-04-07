@@ -45,8 +45,8 @@ Chua controller, request, response resource, blade view va giao tiep truc tiep v
 ## Route mau
 
 - `/` cho frontend
-- `/backend/login` cho backend auth UI
-- `/backend/dashboard` cho backend panel sau khi dang nhap
+- `/admin` cho admin auth UI
+- `/admin/dashboard` cho admin panel sau khi dang nhap
 - `/api/v1/system/status` cho backend API
 - `/up` cho health check
 

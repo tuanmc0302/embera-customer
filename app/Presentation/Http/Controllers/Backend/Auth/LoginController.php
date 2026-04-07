@@ -15,14 +15,14 @@ class LoginController extends Controller
 
         if (! $user) {
             return back()
-                ->withInput($request->safe()->only(['email', 'remember']))
+                ->withInput($request->safe()->only(['username', 'remember']))
                 ->withErrors([
-                    'email' => 'Thong tin dang nhap khong dung.',
+                    'username' => 'Thông tin đăng nhập không đúng.',
                 ]);
         }
 
         $request->session()->regenerate();
 
-        return redirect()->route('backend.dashboard');
+        return redirect()->route('admin.dashboard');
     }
 }

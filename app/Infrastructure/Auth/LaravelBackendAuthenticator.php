@@ -12,7 +12,7 @@ class LaravelBackendAuthenticator implements BackendAuthenticatorInterface
     public function attempt(BackendLoginData $data): ?User
     {
         $credentials = [
-            'email' => $data->email,
+            'username' => $data->username,
             'password' => $data->password,
         ];
 
