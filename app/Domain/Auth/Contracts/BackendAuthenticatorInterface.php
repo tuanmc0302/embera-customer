@@ -2,8 +2,8 @@
 
 namespace App\Domain\Auth\Contracts;
 
-use App\Application\Auth\DataTransferObjects\BackendLoginData;
 use App\Models\User;
+use App\UseCases\Auth\DataTransferObjects\BackendLoginData;
 
 interface BackendAuthenticatorInterface
 {

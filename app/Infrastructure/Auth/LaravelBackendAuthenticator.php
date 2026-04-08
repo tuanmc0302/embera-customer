@@ -2,9 +2,9 @@
 
 namespace App\Infrastructure\Auth;
 
-use App\Application\Auth\DataTransferObjects\BackendLoginData;
 use App\Domain\Auth\Contracts\BackendAuthenticatorInterface;
 use App\Models\User;
+use App\UseCases\Auth\DataTransferObjects\BackendLoginData;
 use Illuminate\Support\Facades\Auth;
 
 class LaravelBackendAuthenticator implements BackendAuthenticatorInterface

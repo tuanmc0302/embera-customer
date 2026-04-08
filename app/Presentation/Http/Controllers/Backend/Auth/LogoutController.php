@@ -2,8 +2,8 @@
 
 namespace App\Presentation\Http\Controllers\Backend\Auth;
 
-use App\Application\Auth\UseCases\LogoutBackendUser;
 use App\Http\Controllers\Controller;
+use App\UseCases\Auth\LogoutBackendUser;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
@@ -13,6 +13,7 @@ class LogoutController extends Controller
     {
         $logoutBackendUser->handle();
 
+        $request->session()->forget('admin_two_factor_passed');
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 

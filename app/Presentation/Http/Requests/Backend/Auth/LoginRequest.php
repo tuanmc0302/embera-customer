@@ -2,7 +2,7 @@
 
 namespace App\Presentation\Http\Requests\Backend\Auth;
 
-use App\Application\Auth\DataTransferObjects\BackendLoginData;
+use App\UseCases\Auth\DataTransferObjects\BackendLoginData;
 use Illuminate\Foundation\Http\FormRequest;
 
 class LoginRequest extends FormRequest

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Application\System\UseCases;
+namespace App\UseCases\System;
 
 use App\Domain\System\Contracts\SystemStatusRepositoryInterface;
 

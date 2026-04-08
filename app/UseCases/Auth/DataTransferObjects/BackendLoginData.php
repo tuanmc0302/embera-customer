@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Application\Auth\DataTransferObjects;
+namespace App\UseCases\Auth\DataTransferObjects;
 
 class BackendLoginData
 {

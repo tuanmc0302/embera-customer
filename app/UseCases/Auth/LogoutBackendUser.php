@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Application\Auth\UseCases;
+namespace App\UseCases\Auth;
 
 use App\Domain\Auth\Contracts\BackendAuthenticatorInterface;
 

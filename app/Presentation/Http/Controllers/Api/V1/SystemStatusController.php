@@ -2,8 +2,8 @@
 
 namespace App\Presentation\Http\Controllers\Api\V1;
 
-use App\Application\System\UseCases\GetSystemStatus;
 use App\Http\Controllers\Controller;
+use App\UseCases\System\GetSystemStatus;
 use Illuminate\Http\JsonResponse;
 
 class SystemStatusController extends Controller

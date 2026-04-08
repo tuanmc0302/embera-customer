@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Application\Auth\UseCases;
+namespace App\UseCases\Auth;
 
-use App\Application\Auth\DataTransferObjects\BackendLoginData;
 use App\Domain\Auth\Contracts\BackendAuthenticatorInterface;
 use App\Models\User;
+use App\UseCases\Auth\DataTransferObjects\BackendLoginData;
 
 class LoginBackendUser
 {
