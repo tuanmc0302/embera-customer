@@ -5,19 +5,17 @@
 @section('content')
     <x-frontend.page-banner :title="$hero['title']" :image="$hero['image']" />
 
-    <section class="section-shell">
+    <section class="support-page uk-light" style="padding: 60px 0 80px; background: linear-gradient(180deg, #0d2f78 0%, #0b1f4a 100%);">
         <div class="uk-container">
-            <div class="uk-child-width-1-3@m uk-grid-large uk-flex-center" uk-grid>
+            <div style="display: flex; justify-content: center; gap: 36px; flex-wrap: wrap;">
                 @foreach ($supports as $support)
-                    <div>
-                        <a href="{{ $support['href'] }}" target="_blank" rel="noopener" class="station-card" style="display: block; text-decoration: none;">
-                            <div class="station-media" style="min-height: 220px;">
-                                <img src="{{ $support['image'] }}" alt="{{ $support['title'] }}" style="width: 92px;">
-                            </div>
-                            <div class="station-body">
-                                <h3 style="margin-bottom: 0; text-align: center;">{{ $support['title'] }}</h3>
-                            </div>
+                    <div style="text-align: center;">
+                        <a href="{{ $support['href'] }}" target="_blank" rel="noopener">
+                            <img src="{{ $support['image'] }}" alt="{{ $support['title'] }}" style="width: 160px; height: 160px; object-fit: contain;">
                         </a>
+                        <div style="margin-top: 14px; font-size: 22px; font-weight: 700; color: #fff;">
+                            {{ $support['title'] }}
+                        </div>
                     </div>
                 @endforeach
             </div>

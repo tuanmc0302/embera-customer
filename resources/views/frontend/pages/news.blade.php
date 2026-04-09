@@ -5,20 +5,19 @@
 @section('content')
     <x-frontend.page-banner :title="$hero['title']" :image="$hero['image']" />
 
-    <section class="section-shell">
+    <section class="news-container uk-section">
         <div class="uk-container">
-            <div class="uk-child-width-1-3@m uk-grid-large" uk-grid>
+            <div class="uk-grid uk-child-width-1-3@m" uk-grid>
                 @foreach ($articles as $article)
                     <div>
-                        <article class="station-card">
-                            <div class="uk-cover-container">
-                                <img src="{{ $article['image'] }}" alt="{{ $article['title'] }}" uk-cover>
-                                <canvas width="405" height="260"></canvas>
-                            </div>
-                            <div class="station-body">
-                                <h3 style="font-size: 1.2rem; margin-bottom: 0;">{{ $article['title'] }}</h3>
-                            </div>
-                        </article>
+                        <div class="uk-cover-container uk-background-muted uk-background-norepeat uk-background-center-center uk-background-cover">
+                            <img src="{{ $article['image'] }}" alt="{{ $article['title'] }}" uk-cover>
+                            <canvas width="405" height="260"></canvas>
+                            <a class="uk-position-cover" href="{{ $article['href'] }}"></a>
+                        </div>
+                        <h3 style="margin-top: 12px; font-size: 18px; text-transform: uppercase; font-weight: 700; line-height: 1.55; color: #1d4588;">
+                            <a href="{{ $article['href'] }}" style="color: inherit; text-decoration: none;">{{ $article['title'] }}</a>
+                        </h3>
                     </div>
                 @endforeach
             </div>

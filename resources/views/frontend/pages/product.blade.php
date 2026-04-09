@@ -3,55 +3,32 @@
 @section('title', 'Embera | Sản phẩm')
 
 @section('content')
-    <section style="position: relative; overflow: hidden; background: linear-gradient(90deg, #e9e22e 0%, #fcc14c 100%);">
-        <div style="background: url('{{ $hero['background'] }}') center top / cover no-repeat;">
-            <div class="uk-container" style="padding: 110px 0 240px; position: relative;">
+    <section>
+        <div class="product-hero" style="background: url('{{ $hero['background'] }}') no-repeat center top; background-size: cover; padding: 140px 0 100px; position: relative; overflow: visible;">
+            <div class="uk-container">
                 <div class="uk-grid-large uk-flex-middle" uk-grid>
                     <div class="uk-width-1-2@m">
-                        <h1 style="margin: 0; color: white; font-size: clamp(2.4rem, 5vw, 4rem); line-height: 1.2; font-weight: 700;">
+                        <h1 style="color: #fff; font-size: 40px; font-weight: 700; line-height: 1.4; margin: 0;">
                             Tiên phong công nghệ sạc<br>
-                            <span style="color: #fcc04c; font-size: clamp(2.8rem, 5vw, 4.5rem);">USB-Type C hai chiều</span>
+                            <span style="color: #FCC04C; font-size: 50px;">USB-Type C hai chiều</span>
                         </h1>
-                        <p style="margin-top: 16px; color: white; font-size: 1.1rem; font-weight: 700;">{{ $hero['subtitle'] }}</p>
-                        <ul style="margin: 20px 0 0; padding-left: 18px; color: white; line-height: 1.8;">
-                            <li>Dung lượng 7500 mAh</li>
-                            <li>Sạc đầy 70% chỉ trong 30 phút</li>
+                        <p style="color: #fff; font-size: 20px; font-weight: 700; line-height: 1.4; margin-top: 5px;">
+                            tại thị trường Việt Nam
+                        </p>
+                        <ul style="color: #fff; font-size: 12px; line-height: 1.6; margin-top: 10px; list-style: none; padding: 0;">
+                            <li>• Dung lượng 7500 mAh</li>
+                            <li>• Sạc đầy 70% chỉ trong 30 phút</li>
                         </ul>
                     </div>
                 </div>
-
-                <img src="{{ $hero['catImage'] }}" alt="Mascot" style="position: absolute; bottom: -180px; left: 280px; width: 460px; max-width: 40vw; z-index: 2;">
-                <img src="{{ $hero['pinImage'] }}" alt="Pin Embera" style="position: absolute; top: 0; right: 100px; width: 620px; max-width: 48vw; z-index: 1;">
             </div>
+
+            <img src="{{ $hero['catImage'] }}" alt="Mascot" style="position: absolute; bottom: -250px; left: 320px; width: 520px; z-index: 3; pointer-events: none;">
+            <img src="{{ $hero['pinImage'] }}" alt="Pin Embera" style="position: absolute; top: -5px; right: 138px; width: 680px; max-width: 100%; z-index: 2; pointer-events: none;">
         </div>
+
+        <div style="background: linear-gradient(90deg, #E9E22E 0%, #FCC14C 100%); height: 180px; position: relative; z-index: 1;"></div>
     </section>
 
-    <section class="section-shell" style="background: linear-gradient(180deg, #fff8df 0%, #fffdf7 100%);">
-        <div class="uk-container">
-            <h2 class="section-title">Thiết kế trạm sạc đa dạng</h2>
-            <div class="uk-child-width-1-3@l uk-child-width-1-2@s station-grid" uk-grid>
-                @foreach ($stationDesigns as $station)
-                    <div>
-                        <article class="station-card">
-                            <div class="station-media">
-                                <img src="{{ $station['image'] }}" alt="{{ $station['title'] }}">
-                            </div>
-                            <div class="station-body">
-                                <h3>{{ $station['title'] }}</h3>
-                                <p style="margin-top: -6px; font-weight: 700; color: #d79e25;">{{ $station['subtitle'] }}</p>
-                                <ul class="station-specs">
-                                    @foreach ($station['specs'] as $label => $value)
-                                        <li>
-                                            <span>{{ $label }}</span>
-                                            <strong>{{ $value }}</strong>
-                                        </li>
-                                    @endforeach
-                                </ul>
-                            </div>
-                        </article>
-                    </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
+    <x-frontend.home.station-designs :stations="$stationDesigns" />
 @endsection

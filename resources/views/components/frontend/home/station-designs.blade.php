@@ -11,28 +11,20 @@
                             <img src="{{ asset('frontend/embera/assets/images/Isolation_Mode.png') }}" alt="Product Icon">
                         </div>
                         <div class="uk-cover-container">
-                            <img src="{{ $station['image'] }}" alt="{{ $station['title'] }} ({{ $station['subtitle'] }})" uk-cover>
+                            <img src="{{ $station['image'] }}" alt="{{ $station['title'] }} {{ $station['subtitle'] }}" uk-cover>
                             <canvas width="500" height="500"></canvas>
                         </div>
                         <div class="uk-padding-small">
                             <div class="uk-flex-middle" uk-grid>
                                 <div class="uk-width-expand">
                                     <div class="uk-grid-9 uk-grid" uk-grid>
-                                        <div>
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 17 17" fill="none">
-                                                <path d="M16.9001 8.29999C16.9001 12.87 13.1901 16.58 8.62009 16.58C4.05009 16.58 0.340088 12.87 0.340088 8.29999C0.340088 3.72999 4.05009 0.0200195 8.62009 0.0200195C13.1901 0.0200195 16.9001 3.72999 16.9001 8.29999Z" fill="#172C55"/>
-                                            </svg>
-                                        </div>
-                                        <div>
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 17 17" fill="none">
-                                                <path d="M16.9001 8.29999C16.9001 12.87 13.1901 16.58 8.62009 16.58C4.05009 16.58 0.340088 12.87 0.340088 8.29999C0.340088 3.72999 4.05009 0.0200195 8.62009 0.0200195C13.1901 0.0200195 16.9001 3.72999 16.9001 8.29999Z" fill="#172C55"/>
-                                            </svg>
-                                        </div>
-                                        <div>
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 17 17" fill="none">
-                                                <path d="M16.9001 8.29999C16.9001 12.87 13.1901 16.58 8.62009 16.58C4.05009 16.58 0.340088 12.87 0.340088 8.29999C0.340088 3.72999 4.05009 0.0200195 8.62009 0.0200195C13.1901 0.0200195 16.9001 3.72999 16.9001 8.29999Z" fill="#172C55"/>
-                                            </svg>
-                                        </div>
+                                        @for ($i = 0; $i < 3; $i++)
+                                            <div>
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 17 17" fill="none">
+                                                    <path d="M16.9001 8.29999C16.9001 12.87 13.1901 16.58 8.62009 16.58C4.05009 16.58 0.340088 12.87 0.340088 8.29999C0.340088 3.72999 4.05009 0.0200195 8.62009 0.0200195C13.1901 0.0200195 16.9001 3.72999 16.9001 8.29999Z" fill="#172C55"/>
+                                                </svg>
+                                            </div>
+                                        @endfor
                                     </div>
                                 </div>
                                 <div class="uk-width-auto">
@@ -41,34 +33,40 @@
                                     </svg>
                                 </div>
                             </div>
-                            <button class="uk-button uk-button-primary uk-width-1-1 details-btn uk-margin-small-top" uk-toggle="target: #specs-{{ $index }}-mobile">Chi tiết</button>
+
+                            <button class="uk-button uk-button-primary uk-width-1-1 details-btn uk-margin-small-top" uk-toggle="target: #specs-{{ $index }}-mobile">
+                                Chi tiết
+                            </button>
+
                             <div class="uk-overlay uk-overlay-default uk-position-cover uk-hidden-touch specs-overlay" style="display: none;">
                                 <div class="uk-position-center uk-padding">
                                     <h4 class="uk-margin-small">Thông số kỹ thuật</h4>
                                     <ul class="uk-list uk-list-divider">
                                         @foreach ($station['specs'] as $label => $value)
-                                            <li><strong>{{ $label }} :</strong> {{ $value }}</li>
+                                            <li><strong>{{ $label }}:</strong> {{ $value }}</li>
                                         @endforeach
                                     </ul>
                                 </div>
                             </div>
                         </div>
+
                         <div id="specs-{{ $index }}-mobile" class="uk-modal-container" uk-modal>
                             <div class="modal uk-card uk-card-default uk-card-body uk-width-large uk-margin-auto-vertical">
                                 <button class="uk-close uk-close-large" type="button" uk-close></button>
                                 <h4 class="uk-margin-small">Thông số kỹ thuật</h4>
                                 <ul class="uk-list uk-list-divider">
                                     @foreach ($station['specs'] as $label => $value)
-                                        <li><strong>{{ $label }} :</strong> {{ $value }}</li>
+                                        <li><strong>{{ $label }}:</strong> {{ $value }}</li>
                                     @endforeach
                                 </ul>
                             </div>
                         </div>
                     </div>
+
                     <div class="item-34-r raleway-700 fz-32 text-0E2756 uk-text-center">
                         {{ $station['title'] }}
                         <div class="fz-26" style="font-weight: normal; line-height: 1.4;">
-                            ({{ $station['subtitle'] }})
+                            {{ $station['subtitle'] }}
                         </div>
                     </div>
                 </div>
@@ -138,11 +136,6 @@
         .uk-grid-30 {
             margin-left: -15px;
         }
-
-        .details-btn {
-            background-color: #1976d2 !important;
-            color: white !important;
-        }
     }
 </style>
 
@@ -155,12 +148,14 @@
                     overlay.style.display = 'block';
                 }
             });
+
             UIkit.util.on('.uk-card', 'mouseleave', function (e) {
                 var overlay = e.target.querySelector('.specs-overlay');
                 if (overlay) {
                     overlay.style.display = 'none';
                 }
             });
+
             UIkit.util.on('.uk-close', 'click', function (e) {
                 var modalId = e.target.closest('.uk-modal-container').id;
                 UIkit.modal('#' + modalId).hide();

@@ -3,21 +3,26 @@
 @section('title', 'Embera | Dịch vụ')
 
 @section('content')
-    <section style="background: linear-gradient(90deg, #e9e22e 0%, #fcc14c 100%); overflow: hidden;">
-        <div style="background: url('{{ $hero['background'] }}') center top / cover no-repeat; position: relative;">
-            <div class="uk-container" style="padding: 100px 0 150px;">
-                <div class="uk-width-1-2@m">
-                    <h1 style="margin: 0; font-size: clamp(2.1rem, 5vw, 3.5rem); line-height: 1.35; color: white; font-weight: 700;">{{ $hero['title'] }}</h1>
+    <section style="background: linear-gradient(90deg, #E9E22E 0%, #FCC14C 100%);">
+        <div style="background: url('{{ $hero['background'] }}') no-repeat center top; background-size: cover; padding: 100px 0; position: relative;">
+            <div class="uk-container">
+                <div class="uk-grid-large uk-flex-middle" uk-grid>
+                    <div class="uk-width-1-2@m">
+                        <h2 style="font-size: 38px; font-weight: 700; line-height: 1.4; color: #fff; margin: 0;">
+                            {{ $hero['title'] }}
+                        </h2>
+                    </div>
                 </div>
-                <img src="{{ $hero['pinImage'] }}" alt="Pin Embera" style="position: absolute; bottom: -160px; right: 50px; width: 620px; max-width: 46vw;">
             </div>
+
+            <img src="{{ $hero['pinImage'] }}" alt="Pin Embera" style="width: 700px; max-width: 100%; position: absolute; bottom: -205px; right: 60px;">
         </div>
 
-        <div class="uk-container section-shell" style="padding-top: 60px;">
-            <div class="uk-child-width-1-2@m uk-grid-large" uk-grid>
-                @foreach ($cards as $card)
-                    <div>
-                        <img src="{{ $card }}" alt="Dịch vụ Embera" style="width: 100%; border-radius: 26px;">
+        <div class="uk-container uk-section-small" style="margin-top: 100px;">
+            <div class="uk-grid-medium uk-child-width-1-2@m" uk-grid>
+                @foreach ($cards as $index => $card)
+                    <div style="{{ $index === 1 ? 'margin-top: 140px;' : '' }}">
+                        <img src="{{ $card }}" alt="Dịch vụ Embera" style="border-radius: 20px; width: 100%; height: auto; max-width: 100%;">
                     </div>
                 @endforeach
             </div>

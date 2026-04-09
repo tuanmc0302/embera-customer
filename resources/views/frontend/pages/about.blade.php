@@ -5,48 +5,48 @@
 @section('content')
     <x-frontend.page-banner :title="$hero['title']" :image="$hero['image']" />
 
-    <section class="section-shell">
+    <section class="uk-section">
         <div class="uk-container">
-            <div class="uk-grid-large uk-flex-middle" uk-grid>
-                <div class="uk-width-1-2@m">
-                    <img src="{{ $hero['image'] }}" alt="{{ $hero['title'] }}" style="width: 100%; border-radius: 28px; box-shadow: 0 24px 60px rgba(23, 44, 85, 0.12);">
+            <div class="uk-flex-center uk-flex-middle" uk-grid>
+                <div class="uk-width-auto@m">
+                    <img src="{{ $hero['image'] }}" alt="{{ $hero['title'] }}">
                 </div>
-                <div class="uk-width-1-2@m">
-                    <div style="font-size: 1.65rem; line-height: 1.7; font-weight: 700; color: #474747; text-align: center;">
+                <div class="uk-width-auto@m">
+                    <div style="max-width: 461px; font-size: 36px; font-weight: 700; line-height: 1.35; color: #474747; text-align: center;">
                         {{ $hero['excerpt'] }}
                     </div>
                 </div>
             </div>
 
-            <div class="uk-margin-xlarge-top">
-                <ul class="uk-tab uk-flex-center" uk-tab="connect: #about-switcher;">
-                    @foreach ($aboutSections as $section)
-                        <li><a href="#">{{ $section['name'] }}</a></li>
-                    @endforeach
-                </ul>
+            <ul class="uk-flex-center about__tab" uk-tab="connect: #about-switcher;">
+                @foreach ($aboutSections as $section)
+                    <li><a href="#">{{ $section['name'] }}</a></li>
+                @endforeach
+            </ul>
 
-                <ul id="about-switcher" class="uk-switcher uk-margin-large-top">
-                    @foreach ($aboutSections as $section)
-                        <li>
-                            @if (!empty($section['values']))
-                                <div class="uk-child-width-1-3@m uk-grid-medium" uk-grid>
-                                    @foreach ($section['values'] as $value)
-                                        <div>
-                                            <article class="step-card">
-                                                <h3 style="font-size: 1.3rem;">{{ $value['title'] }}</h3>
-                                                <p>{{ $value['description'] }}</p>
-                                            </article>
+            <div id="about-switcher" class="uk-switcher uk-margin-top" style="max-width: 1040px; margin-inline: auto;">
+                @foreach ($aboutSections as $section)
+                    <div>
+                        @if (!empty($section['values']))
+                            <div class="uk-grid-small uk-grid-match uk-child-width-1-3@m" uk-grid>
+                                @foreach ($section['values'] as $value)
+                                    <div class="uk-flex uk-flex-column uk-flex-top uk-height-1-1">
+                                        <h4 style="margin-bottom: 6px; font-size: 18px; font-weight: 600;">
+                                            {{ $value['title'] }}
+                                        </h4>
+                                        <div style="margin-top: 0; color: #555; line-height: 1.6;">
+                                            {{ $value['description'] }}
                                         </div>
-                                    @endforeach
-                                </div>
-                            @else
-                                <div class="step-card">
-                                    <p style="font-size: 1.05rem;">{{ $section['content'] }}</p>
-                                </div>
-                            @endif
-                        </li>
-                    @endforeach
-                </ul>
+                                    </div>
+                                @endforeach
+                            </div>
+                        @else
+                            <div style="line-height: 1.7; color: #474747;">
+                                {{ $section['content'] }}
+                            </div>
+                        @endif
+                    </div>
+                @endforeach
             </div>
         </div>
     </section>

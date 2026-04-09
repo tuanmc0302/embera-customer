@@ -15,12 +15,12 @@ class WordPressShopMapRepository implements ShopMapRepositoryInterface
             $connection = DB::connection('wordpress');
             $schema = Schema::connection('wordpress');
 
-            if (!$schema->hasTable('wp_shops')) {
+            if (!$schema->hasTable('shops')) {
                 return [];
             }
 
             return $connection
-                ->table('wp_shops')
+                ->table('shops')
                 ->where('available', 1)
                 ->orderBy('shop_name')
                 ->get([
@@ -37,6 +37,9 @@ class WordPressShopMapRepository implements ShopMapRepositoryInterface
                     'deposit',
                     'shop_tel',
                     'country_code',
+                    'city',
+                    'district',
+                    'province',
                     'available',
                     'open_all_day',
                     'close_all_day',
@@ -62,6 +65,9 @@ class WordPressShopMapRepository implements ShopMapRepositoryInterface
                         'deposit' => $shop->deposit !== null ? (float) $shop->deposit : null,
                         'shop_tel' => $shop->shop_tel,
                         'country_code' => $shop->country_code,
+                        'city' => $shop->city,
+                        'district' => $shop->district,
+                        'province' => $shop->province,
                         'available' => (bool) $shop->available,
                         'open_all_day' => (bool) $shop->open_all_day,
                         'close_all_day' => (bool) $shop->close_all_day,
@@ -85,6 +91,9 @@ class WordPressShopMapRepository implements ShopMapRepositoryInterface
                             'deposit' => $shop->deposit !== null ? (float) $shop->deposit : null,
                             'shop_tel' => $shop->shop_tel,
                             'country_code' => $shop->country_code,
+                            'city' => $shop->city,
+                            'district' => $shop->district,
+                            'province' => $shop->province,
                             'open_all_day' => (bool) $shop->open_all_day,
                             'close_all_day' => (bool) $shop->close_all_day,
                         ],
