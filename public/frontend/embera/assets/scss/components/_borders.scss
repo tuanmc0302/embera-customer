@@ -1,0 +1,14 @@
+$sizes:(
+        '6': 6px,
+        '8': 8px,
+        '10': 10px,
+        '20': 20px,
+);
+@each $name,$value in $sizes {
+  .rounded-#{$name}{
+    border-radius: $value;
+  }
+}
+.bd-1-D3D3D3{
+  border: 1px solid #D3D3D3;
+}

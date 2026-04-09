@@ -1,0 +1,9 @@
+$sizes:(
+        '60': 60px,
+        '70': 70px,
+);
+@each $name,$value in $sizes {
+  .h-#{$name}-input{
+    @include height($value);
+  }
+}

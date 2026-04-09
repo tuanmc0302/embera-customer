@@ -1,0 +1,32 @@
+@mixin line-clamp($i){
+  display: -webkit-box;
+  -webkit-line-clamp: #{$i};
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+$j: 1,2,3,4,5;
+@each $i in $j {
+  .line-clamp-#{$i}{
+    @include line-clamp($i);
+  }
+}
+
+$colors: (
+        '000': #000,
+        'FFF': #FFF,
+        'FCC04C': #FCC04C,
+        '1C3564': #1C3564,
+        '1D4588': #1D4588,
+        '0D244D': #0D244D,
+        '414141': #414141,
+        '474747': #474747,
+        '0E2756': #0E2756,
+);
+@each $name,$value in $colors {
+  .text-#{$name} {
+    color: rgba($value, 1);
+  }
+}
+.text-inherit{
+  text-transform: inherit;
+}

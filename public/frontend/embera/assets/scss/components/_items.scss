@@ -1,0 +1,27 @@
+$sizes:(
+        '12': 12px,
+);
+@each $name,$value in $sizes {
+  .item-#{$name}{
+    &:nth-child(n+2){
+      margin-top: $value;
+    }
+  }
+}
+$sizes:(
+        '31': 31px,
+        '34': 34px,
+        '35': 35px,
+        '52': 52px,
+        '56': 56px,
+        '60': 60px,
+        '66': 66px,
+        '72': 72px,
+);
+@each $name,$value in $sizes {
+  .item-#{$name}-r{
+    &:nth-child(n+2){
+      @include margin-top($value);
+    }
+  }
+}

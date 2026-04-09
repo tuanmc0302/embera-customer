@@ -1,0 +1,80 @@
+.partner{
+  &__item{
+    &__box{
+      padding: 22px;
+      .partner__item:nth-child(3n+1) &{
+        background-color: #F3C149 !important;
+      }
+      .partner__item:nth-child(3n+2) &{
+        background: linear-gradient(180deg, #2A5EAB 17.86%, #172C55 96.71%);
+      }
+      .partner__item:nth-child(3n) &{
+        background: linear-gradient(90deg, #2A5EAB -1.54%, #68CCEA 98.46%);
+      }
+    }
+    &__title{
+      .partner__item:nth-child(3n+1) &{
+        color: #172C55 !important;
+      }
+    }
+    &__desc{
+      .partner__item:nth-child(3n+1) &{
+        color: #172C55 !important;
+      }
+    }
+  }
+  &__form{
+    input{
+      height: 55px !important;
+      //border-color: #C5C5C5 !important;
+      border-radius: 6px !important;
+    }
+    &__margin_0{
+      margin: 0 !important;
+    }
+    &__padding_0{
+      padding: 0 !important;
+    }
+    @extend .partner__form__margin_0;
+    .wpforms-head-container{
+      padding-bottom: 19px !important;
+    }
+    .wpforms-title{
+      @extend .partner__form__margin_0;
+      @extend .fz-64;
+      @extend .raleway-700;
+      @extend .text-000;
+      line-height: (75/64) !important;
+      text-align: center;
+    }
+    .wpforms-field{
+      //@extend .partner__form__padding_0;
+    }
+    .wpforms-field-label{
+      margin-bottom: 13px !important;
+      @extend .raleway-600;
+      font-size: 14px !important;
+      color: #434343 !important;
+    }
+    .wpforms-error{
+      margin-top: 8px !important;
+      //font-size: 12px !important;
+    }
+    .wpforms-field-layout{
+      @extend .partner__form__padding_0;
+      &:nth-child(n+2){
+        margin-top: 10px !important;
+      }
+    }
+    .wpforms-submit-container{
+      text-align: center !important;
+    }
+    .wpforms-submit{
+      border-radius: 8px !important;
+      background-color: #F0D53A !important;
+      color: #000 !important;
+      height: 55px !important;
+      width: 304px !important;
+    }
+  }
+}

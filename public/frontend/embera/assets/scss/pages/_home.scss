@@ -1,0 +1,54 @@
+.home{
+  &__banner{
+    &__overlay{
+      background: rgba(0, 0, 0, 0.30);
+    }
+  }
+  &__lienhe{
+    &__bg{
+      //background: var(--bg1) no-repeat center right 100px,var(--bg2) no-repeat bottom right 45%;
+      background: var(--bg2) no-repeat bottom right 45%;
+    }
+    &__bg2{
+      background-position: center right 100px;
+    }
+  }
+  &__thuepin{
+    &__cardImg{
+      //box-shadow: 0px 0px 54px 0px rgba(0, 0, 0, 0.05);
+    }
+  }
+  &__scrollbar-none{
+    &::-webkit-scrollbar{
+      display: none;
+    }
+  }
+  &__gridScroll{
+    >*{
+      &:first-child{
+        $x:15px;
+        margin-left: $x;
+        @include media-breakpoint-up('s'){
+          $x:30px;
+          margin-left: $x;
+        }
+        @include media-breakpoint-up('m'){
+          $x:40px;
+          margin-left: $x;
+        }
+      }
+      &:last-child{
+        $x:15px;
+        padding-right: $x;
+        @include media-breakpoint-up('s'){
+          $x:30px;
+          padding-right: $x;
+        }
+        @include media-breakpoint-up('m'){
+          $x:40px;
+          padding-right: $x;
+        }
+      }
+    }
+  }
+}

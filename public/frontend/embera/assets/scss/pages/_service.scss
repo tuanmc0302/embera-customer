@@ -1,0 +1,12 @@
+.service {
+  &__banner{
+    //margin-top: -100px;
+    @include fluidx(-300px,-100px,margin-top);
+  }
+  &__box{
+    &__bg{
+      //border-radius: 0px 0px 20px 20px;
+      background: linear-gradient(117deg, #66C7E8 23.71%, #3674B7 84.75%);
+    }
+  }
+}

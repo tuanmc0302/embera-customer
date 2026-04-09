@@ -1,0 +1,16 @@
+$sizes:(
+        '12': 12px,
+);
+@each $name,$value in $sizes {
+  .padding-#{$name} {
+    padding: $value;
+  }
+}
+$sizes:(
+        '12': 12px,
+);
+@each $name,$value in $sizes {
+  .padding-#{$name}-r {
+    @include padding($value);
+  }
+}

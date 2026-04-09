@@ -1,0 +1,46 @@
+.wpform {
+  &__contact{
+    &__btn{
+      img{
+        height: 22px;
+      }
+    }
+    margin: 0 !important;
+    .wpforms-error{
+      margin-top: 10px !important;
+      font-size: 13.3px !important;
+    }
+    .wpforms-submit{
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 100%;
+      @include media-breakpoint-up('l'){
+        height: 60px !important;
+      }
+      font-size: 13.3px !important;
+      text-transform: uppercase !important;
+      border-radius: 10px !important;
+      &:not(:hover){
+        background: #1D335F !important;
+      }
+    }
+    .wpforms-submit-container{
+      padding-top: 0 !important;
+      margin-top: 12px !important;
+    }
+    .wpforms-field{
+      //padding: 12px 0;
+      padding: 0;
+      &:nth-child(n+2){
+        padding-top: 12px;
+      }
+      input{
+        border-radius: 10px !important;
+        font-size: 13.3px !important;
+        @include media-breakpoint-up('l'){
+          height: 60px !important;
+        }
+      }
+    }
+  }
+}

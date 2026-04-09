@@ -1,0 +1,22 @@
+$sizes:(
+        '33': 33px,
+        '228': 228px,
+        '246': 246px,
+        '302': 302px,
+        '378': 378px,
+        '397': 397px,
+        '398': 398px,
+        '461': 461px,
+        '519': 519px,
+        '643': 643px,
+        '842': 842px,
+);
+@each $name,$value in $sizes {
+  .width-#{$name}{
+    max-width: 100%;
+    width: $value;
+  }
+}
+.width-max-content{
+  width: max-content;
+}

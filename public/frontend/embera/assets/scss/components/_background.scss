@@ -1,0 +1,17 @@
+$colors: (
+        'F0D53A': #F0D53A,
+        'FFF': #FFF,
+        '172C55': #172C55,
+        '1D335F': #1D335F,
+);
+@each $name,$value in $colors {
+  .bg-#{$name} {
+    background: $value;
+  }
+}
+.bg-lg-E9E22E-FCC14C{
+  background: linear-gradient(90deg, #E9E22E 0%, #FCC14C 100%);
+}
+.bg-lg-1D4BB3-0C234C{
+  background: linear-gradient(103deg, #1D4BB3 8.93%, #0C234C 59.3%);
+}

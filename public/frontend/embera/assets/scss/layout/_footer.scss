@@ -1,0 +1,20 @@
+.footer{
+  &__top{
+    &__nav{
+      >li{
+        >a{
+          @extend .fz-18;
+          @extend .raleway-700;
+        }
+      }
+    }
+  }
+  &__download{
+    &__item{
+      padding: 11px 14px;
+    }
+  }
+  &__bottom{
+    border-top: 1px solid rgba(252, 195, 76, 0.40);
+  }
+}
