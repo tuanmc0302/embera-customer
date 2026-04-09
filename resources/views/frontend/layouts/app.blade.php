@@ -1,21 +1,21 @@
 @php
     $currentRouteName = request()->route()?->getName() ?? 'frontend.home';
-    $isVietnamese = str_starts_with($currentRouteName, 'frontend.vi.');
-    $currentPage = $isVietnamese
-        ? str_replace('frontend.vi.', '', $currentRouteName)
+    $isEnglish = str_starts_with($currentRouteName, 'frontend.en.');
+    $currentPage = $isEnglish
+        ? str_replace('frontend.en.', '', $currentRouteName)
         : str_replace('frontend.', '', $currentRouteName);
-    $localizedRouteName = fn (string $page) => ($isVietnamese ? 'frontend.vi.' : 'frontend.').$page;
-    $englishRouteName = 'frontend.'.$currentPage;
-    $vietnameseRouteName = 'frontend.vi.'.$currentPage;
+    $localizedRouteName = fn (string $page) => ($isEnglish ? 'frontend.en.' : 'frontend.').$page;
+    $englishRouteName = 'frontend.en.'.$currentPage;
+    $vietnameseRouteName = 'frontend.'.$currentPage;
     $englishUrl = \Illuminate\Support\Facades\Route::has($englishRouteName)
         ? route($englishRouteName)
-        : route('frontend.home');
+        : route('frontend.en.home');
     $vietnameseUrl = \Illuminate\Support\Facades\Route::has($vietnameseRouteName)
         ? route($vietnameseRouteName)
-        : route('frontend.vi.home');
+        : route('frontend.home');
 @endphp
 <!DOCTYPE html>
-<html lang="{{ $isVietnamese ? 'vi' : 'en' }}">
+<html lang="{{ $isEnglish ? 'en' : 'vi' }}">
 <head>
     <meta charset="utf-8">
     <meta http-equiv="refresh" content="1800">
@@ -449,14 +449,18 @@
 
         .page-shell .home__banner,
         .page-shell .home__banner > .uk-position-relative,
-        .page-shell .home__banner .uk-slideshow-items,
-        .page-shell .home__banner .uk-slideshow-items > div {
+        .page-shell .home__banner .home__banner__media {
             height: 100vh;
             min-height: 100vh;
         }
 
         .page-shell .home__banner {
             overflow: hidden;
+        }
+
+        .page-shell .home__banner .home__banner__media iframe {
+            width: 100%;
+            height: 100%;
         }
 
         @media (max-width: 1199px) {
@@ -521,30 +525,30 @@
                     <div class="uk-navbar-right">
                         <div class="uk-navbar-item uk-visible@l">
                             <div class="header__lang uk-flex uk-flex-middle uk-flex-center">
-                                @if ($isVietnamese)
-                                    <span class="languages__item languages__item--current">vi</span>
-                                @else
+                                @if ($isEnglish)
                                     <a href="{{ $vietnameseUrl }}">vi</a>
-                                @endif
-                                @if ($isVietnamese)
-                                    <a href="{{ $englishUrl }}">en</a>
                                 @else
+                                    <span class="languages__item languages__item--current">vi</span>
+                                @endif
+                                @if ($isEnglish)
                                     <span class="languages__item languages__item--current">en</span>
+                                @else
+                                    <a href="{{ $englishUrl }}">en</a>
                                 @endif
                             </div>
                         </div>
                         <div class="uk-navbar-item uk-hidden@l">
                             <div class="header__mobile-actions">
                                 <div class="header__lang uk-flex uk-flex-middle uk-flex-center">
-                                    @if ($isVietnamese)
-                                        <span class="languages__item languages__item--current">vi</span>
-                                    @else
+                                    @if ($isEnglish)
                                         <a href="{{ $vietnameseUrl }}">vi</a>
-                                    @endif
-                                    @if ($isVietnamese)
-                                        <a href="{{ $englishUrl }}">en</a>
                                     @else
+                                        <span class="languages__item languages__item--current">vi</span>
+                                    @endif
+                                    @if ($isEnglish)
                                         <span class="languages__item languages__item--current">en</span>
+                                    @else
+                                        <a href="{{ $englishUrl }}">en</a>
                                     @endif
                                 </div>
                                 <button class="header__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#mobileMenu" aria-controls="mobileMenu" aria-expanded="false" aria-label="Open menu">

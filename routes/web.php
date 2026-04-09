@@ -18,6 +18,6 @@ $frontendRoutes = function (string $namePrefix = 'frontend.') {
 
 $frontendRoutes();
 
-Route::prefix('vi')->group(function () use ($frontendRoutes) {
-    $frontendRoutes('frontend.vi.');
+Route::prefix('en')->group(function () use ($frontendRoutes) {
+    $frontendRoutes('frontend.en.');
 });
