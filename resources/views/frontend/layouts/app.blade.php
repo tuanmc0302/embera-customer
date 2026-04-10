@@ -27,8 +27,7 @@
 <html lang="{{ $isEnglish ? 'en' : 'vi' }}">
 <head>
     <meta charset="utf-8">
-    <meta http-equiv="refresh" content="1800">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $seoTitle }}</title>
     @if ($seoDescription)
@@ -47,8 +46,8 @@
     <meta property="og:url" content="{{ $seoCanonical }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://player.vimeo.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('frontend/embera/assets/dist/css/uikit.min.css') }}">
     <link rel="stylesheet" href="{{ asset('frontend/embera/assets/style.css') }}">
     <style>
@@ -130,7 +129,8 @@
         .page-shell .header__toggle-icon { position: relative; }
         .page-shell .header__toggle-icon::before { position: absolute; top: -6px; left: 0; }
         .page-shell .header__toggle-icon::after { position: absolute; top: 6px; left: 0; }
-        .page-shell .mobile-menu { position: absolute; top: 100%; left: 0; right: 0; z-index: 1200; padding: 0 16px 16px; }
+        .page-shell .mobile-menu { position: absolute; top: 100%; left: 0; right: 0; z-index: 1200; padding: 0 16px 16px; display: none; }
+        .page-shell .mobile-menu.is-open { display: block; }
         .page-shell .mobile-menu__panel { padding: 18px 16px 16px; border: 1px solid rgba(255,255,255,.08); border-radius: 20px; background: radial-gradient(circle at top left, rgba(28,91,255,.22), transparent 34%), radial-gradient(circle at bottom right, rgba(240,213,58,.12), transparent 28%), linear-gradient(180deg, rgba(6,16,56,.98) 0%, rgba(4,11,38,.99) 100%); box-shadow: 0 24px 60px rgba(0,0,0,.35); }
         .page-shell .mobile-menu__list,
         .page-shell .mobile-menu__sublist { margin: 0; padding: 0; list-style: none; }
@@ -139,15 +139,18 @@
         .page-shell .mobile-menu__list button,
         .page-shell .mobile-menu__sublist a { color: #fff; text-decoration: none; }
         .page-shell .mobile-menu__list button { padding: 12px 14px; border: 0; background: transparent; font: inherit; cursor: pointer; }
-        .page-shell .mobile-menu__item-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; padding: 14px 16px; border: 1px solid rgba(255,255,255,.08); border-radius: 16px; background: rgba(255,255,255,.04); backdrop-filter: blur(14px); font-size: 17px; font-weight: 700; line-height: 1.4; transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
+        .page-shell .mobile-menu__item-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; border: 1px solid rgba(255,255,255,.08); border-radius: 16px; background: rgba(255,255,255,.04); backdrop-filter: blur(14px); font-size: 17px; font-weight: 700; line-height: 1.4; transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
         .page-shell .mobile-menu__item-head:hover,
         .page-shell .mobile-menu__item-head:focus { color: #f0d53a; background: rgba(255,255,255,.08); border-color: rgba(240,213,58,.35); }
+        .page-shell .mobile-menu__collapse { display: none; }
+        .page-shell .mobile-menu__collapse.is-open { display: block; }
         .page-shell .mobile-menu__sublist { margin-top: 8px; padding: 6px 4px 0 14px; }
         .page-shell .mobile-menu__sublist li + li { margin-top: 8px; }
         .page-shell .mobile-menu__sublist a { display: block; padding: 8px 0; color: rgba(255,255,255,.82); font-size: 15px; line-height: 1.45; }
         .page-shell .mobile-menu__sublist a:hover,
         .page-shell .mobile-menu__sublist a:focus { color: #f0d53a; }
         .page-shell .mobile-menu__chevron { color: rgba(240,213,58,.9); font-size: 14px; }
+        .page-shell .mobile-menu__item-head[aria-expanded="true"] .mobile-menu__chevron { transform: rotate(180deg); }
         .page-shell .home__banner,
         .page-shell .home__banner > .uk-position-relative,
         .page-shell .home__banner .home__banner__media { height: 100vh; min-height: 100vh; }
@@ -224,7 +227,7 @@
                                         <a href="{{ $englishUrl }}">en</a>
                                     @endif
                                 </div>
-                                <button class="header__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#mobileMenu" aria-controls="mobileMenu" aria-expanded="false" aria-label="{{ __('frontend.nav.open_menu') }}">
+                                <button class="header__toggle" type="button" data-mobile-toggle="mobileMenu" aria-controls="mobileMenu" aria-expanded="false" aria-label="{{ __('frontend.nav.open_menu') }}">
                                     <span class="header__toggle-icon"></span>
                                 </button>
                             </div>
@@ -233,16 +236,16 @@
                 </div>
             </div>
         </nav>
-        <div id="mobileMenu" class="collapse mobile-menu uk-hidden@l">
+        <div id="mobileMenu" class="mobile-menu uk-hidden@l">
             <div class="mobile-menu__panel">
                 <ul class="mobile-menu__list">
                     <li><a class="mobile-menu__item-head" href="{{ route($localizedRouteName('home')) }}">{{ __('frontend.nav.home') }}</a></li>
                     <li>
-                        <button class="mobile-menu__item-head" type="button" data-bs-toggle="collapse" data-bs-target="#mobileProductsMenu" aria-expanded="false" aria-controls="mobileProductsMenu">
+                        <button class="mobile-menu__item-head" type="button" data-mobile-toggle="mobileProductsMenu" aria-expanded="false" aria-controls="mobileProductsMenu">
                             <span>{{ __('frontend.nav.products_services') }}</span>
                             <span class="mobile-menu__chevron">&#9662;</span>
                         </button>
-                        <div class="collapse" id="mobileProductsMenu">
+                        <div class="mobile-menu__collapse" id="mobileProductsMenu">
                             <ul class="mobile-menu__sublist">
                                 <li><a href="{{ route($localizedRouteName('product')) }}">{{ __('frontend.nav.product') }}</a></li>
                                 <li><a href="{{ route($localizedRouteName('service')) }}">{{ __('frontend.nav.service') }}</a></li>
@@ -250,11 +253,11 @@
                         </div>
                     </li>
                     <li>
-                        <button class="mobile-menu__item-head" type="button" data-bs-toggle="collapse" data-bs-target="#mobilePartnersMenu" aria-expanded="false" aria-controls="mobilePartnersMenu">
+                        <button class="mobile-menu__item-head" type="button" data-mobile-toggle="mobilePartnersMenu" aria-expanded="false" aria-controls="mobilePartnersMenu">
                             <span>{{ __('frontend.nav.partners_networks') }}</span>
                             <span class="mobile-menu__chevron">&#9662;</span>
                         </button>
-                        <div class="collapse" id="mobilePartnersMenu">
+                        <div class="mobile-menu__collapse" id="mobilePartnersMenu">
                             <ul class="mobile-menu__sublist">
                                 <li><a href="{{ route($localizedRouteName('partner')) }}">{{ __('frontend.nav.become_partner') }}</a></li>
                                 <li><a href="{{ route($localizedRouteName('network')) }}">{{ __('frontend.nav.network') }}</a></li>
@@ -319,7 +322,7 @@
                                 <div class="uk-flex-middle uk-grid-12 uk-grid" uk-grid>
                                     <div class="uk-width-auto uk-flex uk-flex-middle">
                                         <div class="width-33 uk-flex uk-flex-left">
-                                            <img src="{{ asset('frontend/embera/assets/images/apple_logo.png') }}" alt="Apple App Store">
+                                            <img src="{{ asset('frontend/embera/assets/images/apple_logo.png') }}" alt="Apple App Store" width="33" height="40" loading="lazy" decoding="async">
                                         </div>
                                     </div>
                                     <div class="uk-width-expand text-000">
@@ -333,7 +336,7 @@
                                 <div class="uk-flex-middle uk-grid-12 uk-grid" uk-grid>
                                     <div class="uk-width-auto uk-flex uk-flex-middle">
                                         <div class="width-33 uk-flex uk-flex-left">
-                                            <img src="{{ asset('frontend/embera/assets/images/google.png') }}" alt="Google Play Store">
+                                            <img src="{{ asset('frontend/embera/assets/images/google.png') }}" alt="Google Play Store" width="33" height="37" loading="lazy" decoding="async">
                                         </div>
                                     </div>
                                     <div class="uk-width-expand text-000">
@@ -344,7 +347,7 @@
                                 <a href="https://play.google.com/store/apps/details?id=com.sdinternational" target="_blank" class="uk-position-cover" rel="noopener"></a>
                             </div>
                             <div class="footer__facebook-frame">
-                                <iframe title="Facebook Embera" src="https://www.facebook.com/plugins/page.php?href={{ urlencode('https://www.facebook.com/profile.php?id=61570510405979') }}&tabs=&width=420&height=130&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true&appId" width="420" height="130" style="border:none;overflow:hidden;width:100%;max-width:100%;" scrolling="no" frameborder="0" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
+                                <iframe title="Facebook Embera" src="https://www.facebook.com/plugins/page.php?href={{ urlencode('https://www.facebook.com/profile.php?id=61570510405979') }}&tabs=&width=420&height=130&small_header=false&adapt_container_width=true&hide_cover=false&show_facepile=true&appId" width="420" height="130" style="border:none;overflow:hidden;width:100%;max-width:100%;" scrolling="no" frameborder="0" loading="lazy" allowfullscreen="true" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"></iframe>
                             </div>
                         </section>
                     </div>
@@ -375,7 +378,20 @@
 </div>
 <script src="{{ asset('frontend/embera/assets/dist/js/uikit.min.js') }}"></script>
 <script src="{{ asset('frontend/embera/assets/dist/js/uikit-icons.min.js') }}"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('[data-mobile-toggle]').forEach(function (button) {
+            button.addEventListener('click', function () {
+                const targetId = button.getAttribute('data-mobile-toggle');
+                const target = document.getElementById(targetId);
+                if (!target) return;
+
+                const isOpen = target.classList.toggle('is-open');
+                button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            });
+        });
+    });
+</script>
 @stack('scripts')
 </body>
 </html>
