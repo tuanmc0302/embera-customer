@@ -32,11 +32,10 @@
 
 <style>
     .rental-steps.uk-section-default { background: #f8f9fa; padding: 60px 0; }
-    .rental-steps__container { padding-left: 15px !important; padding-right: 15px !important; max-width: 1200px; margin-left: auto !important; margin-right: auto !important; }
+    .rental-steps__container { padding-left: 15px !important; padding-right: 15px !important; width: 100%; max-width: 1200px; margin-left: auto !important; margin-right: auto !important; }
     .rental-steps__text-shadow { text-shadow: 1px 1px 3px rgba(0,0,0,.1); }
     .rental-steps__item-66-r { margin: 0 auto; max-width: 1200px; width: 100%; display: flex; justify-content: center; }
     .rental-steps__flex-center { display: flex; justify-content: center; align-items: center; }
-    .rental-steps__flex-center.rental-steps__flex-column{ padding-left: 0px;}
     .rental-steps__flex-column { flex-direction: column; }
     .rental-steps__grid-match { align-items: stretch; }
     .rental-steps__step-card { padding: 25px; margin: 15px; width: 100%; max-width: 500px; text-align: center; height: 100%; background: #fff; border-radius: 15px; box-shadow: 0 6px 15px rgba(0,0,0,.1); transition: transform .3s ease, box-shadow .3s ease; }
