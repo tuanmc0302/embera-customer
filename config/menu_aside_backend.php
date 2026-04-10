@@ -20,6 +20,36 @@ return [
         'permission' => 'admin.users.create',
     ],
     [
+        'title' => 'Danh sách điểm đặt máy',
+        'route' => 'admin.shops.index',
+        'icon' => 'map-pin',
+        'permission' => 'admin.shops.view',
+    ],
+    [
+        'title' => 'Thêm mới điểm đặt máy',
+        'route' => 'admin.shops.create',
+        'icon' => 'map-pin',
+        'permission' => 'admin.shops.create',
+    ],
+    [
+        'title' => 'Cấu hình trang giới thiệu',
+        'route' => 'admin.about.edit',
+        'icon' => 'about',
+        'permission' => 'admin.about.manage',
+    ],
+    [
+        'title' => 'Widget trang chủ',
+        'route' => 'admin.home-widgets.edit',
+        'icon' => 'home',
+        'permission' => 'admin.home-widgets.manage',
+    ],
+    [
+        'title' => 'Cấu hình FAQ',
+        'route' => 'admin.faq.index',
+        'icon' => 'faq',
+        'permission' => 'admin.faq.manage',
+    ],
+    [
         'title' => 'Danh sách vai trò',
         'route' => 'admin.roles.index',
         'icon' => 'shield',
@@ -35,5 +65,11 @@ return [
         'title' => 'Google 2FA',
         'route' => 'admin.two-factor.settings',
         'icon' => 'shield',
+    ],
+    [
+        'title' => 'Cấu hình SEO',
+        'route' => 'admin.seo.index',
+        'icon' => 'seo',
+        'permission' => 'admin.seo.manage',
     ],
 ];

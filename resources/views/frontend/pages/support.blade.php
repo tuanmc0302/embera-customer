@@ -1,6 +1,6 @@
 @extends('frontend.layouts.app')
 
-@section('title', 'Embera | Hỗ trợ')
+@section('title', __('frontend.meta.support'))
 
 @section('content')
     <x-frontend.page-banner :title="$hero['title']" :image="$hero['image']" />
@@ -13,9 +13,7 @@
                         <a href="{{ $support['href'] }}" target="_blank" rel="noopener">
                             <img src="{{ $support['image'] }}" alt="{{ $support['title'] }}" style="width: 160px; height: 160px; object-fit: contain;">
                         </a>
-                        <div style="margin-top: 14px; font-size: 22px; font-weight: 700; color: #fff;">
-                            {{ $support['title'] }}
-                        </div>
+                        <div style="margin-top: 14px; font-size: 22px; font-weight: 700; color: #fff;">{{ $support['title'] }}</div>
                     </div>
                 @endforeach
             </div>

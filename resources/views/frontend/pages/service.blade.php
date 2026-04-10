@@ -1,6 +1,6 @@
 @extends('frontend.layouts.app')
 
-@section('title', 'Embera | Dịch vụ')
+@section('title', __('frontend.meta.service'))
 
 @section('content')
     <section style="background: linear-gradient(90deg, #E9E22E 0%, #FCC14C 100%);">
@@ -8,9 +8,7 @@
             <div class="uk-container">
                 <div class="uk-grid-large uk-flex-middle" uk-grid>
                     <div class="uk-width-1-2@m">
-                        <h2 style="font-size: 38px; font-weight: 700; line-height: 1.4; color: #fff; margin: 0;">
-                            {{ $hero['title'] }}
-                        </h2>
+                        <h2 style="font-size: 38px; font-weight: 700; line-height: 1.4; color: #fff; margin: 0;">{{ $hero['title'] }}</h2>
                     </div>
                 </div>
             </div>
@@ -22,7 +20,7 @@
             <div class="uk-grid-medium uk-child-width-1-2@m" uk-grid>
                 @foreach ($cards as $index => $card)
                     <div style="{{ $index === 1 ? 'margin-top: 140px;' : '' }}">
-                        <img src="{{ $card }}" alt="Dịch vụ Embera" style="border-radius: 20px; width: 100%; height: auto; max-width: 100%;">
+                        <img src="{{ $card }}" alt="{{ __('frontend.pages.service.image_alt') }}" style="border-radius: 20px; width: 100%; height: auto; max-width: 100%;">
                     </div>
                 @endforeach
             </div>

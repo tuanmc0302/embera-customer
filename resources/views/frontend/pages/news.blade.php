@@ -1,6 +1,6 @@
 @extends('frontend.layouts.app')
 
-@section('title', 'Embera | Tin tức')
+@section('title', __('frontend.meta.news'))
 
 @section('content')
     <x-frontend.page-banner :title="$hero['title']" :image="$hero['image']" />

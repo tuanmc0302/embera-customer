@@ -1,0 +1,15 @@
+<?php
+
+use App\Presentation\Http\Controllers\Frontend\FrontendPageController;
+use App\Presentation\Http\Controllers\Frontend\HomeController;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', HomeController::class)->name('frontend.home');
+Route::get('/gioi-thieu', [FrontendPageController::class, 'about'])->name('frontend.about');
+Route::get('/faqs', [FrontendPageController::class, 'faqs'])->name('frontend.faqs');
+Route::get('/mang-luoi', [FrontendPageController::class, 'network'])->name('frontend.network');
+Route::get('/tin-tuc', [FrontendPageController::class, 'news'])->name('frontend.news');
+Route::get('/doi-tac', [FrontendPageController::class, 'partner'])->name('frontend.partner');
+Route::get('/san-pham', [FrontendPageController::class, 'product'])->name('frontend.product');
+Route::get('/dich-vu', [FrontendPageController::class, 'service'])->name('frontend.service');
+Route::get('/ho-tro', [FrontendPageController::class, 'support'])->name('frontend.support');

@@ -7,7 +7,11 @@
     $iconMap = [
         'home' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-5 w-5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5 12 3l9 7.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 9.75V21h13.5V9.75"/></svg>',
         'users' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-5 w-5"><path stroke-linecap="round" stroke-linejoin="round" d="M16 19a4 4 0 0 0-8 0"/><circle cx="12" cy="11" r="3"/><path stroke-linecap="round" stroke-linejoin="round" d="M20 19a4 4 0 0 0-3-3.87"/><path stroke-linecap="round" stroke-linejoin="round" d="M17 8a3 3 0 1 1 0 6"/></svg>',
+        'map-pin' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-5 w-5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 21s7-4.35 7-11a7 7 0 1 0-14 0c0 6.65 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+        'about' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-5 w-5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8h.01"/><path stroke-linecap="round" stroke-linejoin="round" d="M11 12h1v4h1"/><circle cx="12" cy="12" r="9"/></svg>',
+        'faq' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-5 w-5"><path stroke-linecap="round" stroke-linejoin="round" d="M9.09 9a3 3 0 1 1 5.82 1c0 2-3 3-3 3"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 17h.01"/><path stroke-linecap="round" stroke-linejoin="round" d="M21 12c0 4.97-4.03 9-9 9a8.96 8.96 0 0 1-4.26-1.07L3 21l1.07-4.74A8.96 8.96 0 0 1 3 12c0-4.97 4.03-9 9-9s9 4.03 9 9Z"/></svg>',
         'shield' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-5 w-5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 3v6c0 4.5-2.9 7.74-7 9-4.1-1.26-7-4.5-7-9V6l7-3Z"/><path stroke-linecap="round" stroke-linejoin="round" d="m9.5 12 1.7 1.7L14.8 10"/></svg>',
+        'seo' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-5 w-5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h10M4 18h8"/><path stroke-linecap="round" stroke-linejoin="round" d="m17 14 3 3m0-3-3 3"/></svg>',
     ];
 @endphp
 <!DOCTYPE html>
@@ -16,7 +20,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Admin | Quản trị hệ thống')</title>
+    <title>@yield('title', 'Bảng làm việc nội dung')</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/css/select2.min.css" rel="stylesheet">
     <style>
@@ -57,7 +61,7 @@
         <div class="flex min-h-screen">
             <aside class="hidden w-72 border-r border-slate-200 bg-white lg:block">
                 <div class="border-b border-slate-200 px-6 py-6">
-                    <p class="text-xs font-semibold uppercase tracking-[0.24em] text-blue-600">Quản trị hệ thống</p>
+                    <p class="text-xs font-semibold uppercase tracking-[0.24em] text-blue-600">Bảng làm việc</p>
                     <h2 class="mt-3 text-xl font-bold text-slate-900">{{ $backendUser?->full_name }}</h2>
                     <p class="mt-1 text-sm text-slate-500">{{ $backendUser?->username }}</p>
                 </div>
@@ -80,8 +84,8 @@
                 <header class="border-b border-slate-200 bg-white">
                     <div class="mx-auto flex w-full max-w-7xl items-center justify-between px-6 py-5">
                         <div>
-                            <p class="text-xs font-semibold uppercase tracking-[0.24em] text-blue-600">@yield('eyebrow', 'Quản trị hệ thống')</p>
-                            <h1 class="mt-2 text-2xl font-bold text-slate-900">@yield('page_heading', 'Bảng điều khiển')</h1>
+                            <p class="text-xs font-semibold uppercase tracking-[0.24em] text-blue-600">@yield('eyebrow', 'Bảng làm việc nội dung')</p>
+                            <h1 class="mt-2 text-2xl font-bold text-slate-900">@yield('page_heading', 'Không gian làm việc')</h1>
                         </div>
                         <form method="POST" action="{{ route('admin.logout') }}">
                             @csrf
@@ -125,6 +129,7 @@
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
+    @stack('scripts')
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             $('.js-select2').each(function () {

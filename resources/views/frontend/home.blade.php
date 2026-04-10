@@ -4,9 +4,29 @@
 @section('body_class', 'home')
 
 @section('content')
-    <x-frontend.home.hero />
-    <x-frontend.home.rental-steps :steps="$rentalSteps" />
-    <x-frontend.home.station-designs :stations="$stationDesigns" />
-    <x-frontend.home.network />
-    <x-frontend.home.contact />
+    @foreach ($widgets as $widget)
+        @continue(! $widget['is_enabled'])
+
+        @switch($widget['component_key'])
+            @case('hero')
+                <x-frontend.home.hero />
+                @break
+
+            @case('rental_steps')
+                <x-frontend.home.rental-steps :steps="$rentalSteps" :title="$widget['title_override'] ?: null" />
+                @break
+
+            @case('station_designs')
+                <x-frontend.home.station-designs :stations="$stationDesigns" :title="$widget['title_override'] ?: null" />
+                @break
+
+            @case('network')
+                <x-frontend.home.network :title="$widget['title_override'] ?: null" />
+                @break
+
+            @case('contact')
+                <x-frontend.home.contact :title="$widget['title_override'] ?: null" />
+                @break
+        @endswitch
+    @endforeach
 @endsection

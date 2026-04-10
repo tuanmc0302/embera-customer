@@ -17,10 +17,18 @@ class BackendAccessSeeder extends Seeder
             'admin.users.create' => 'Tạo mới người dùng',
             'admin.users.edit' => 'Cập nhật người dùng',
             'admin.users.delete' => 'Xóa người dùng',
+            'admin.shops.view' => 'Xem danh sách điểm đặt máy',
+            'admin.shops.create' => 'Tạo mới điểm đặt máy',
+            'admin.shops.edit' => 'Cập nhật điểm đặt máy',
+            'admin.shops.delete' => 'Xóa điểm đặt máy',
+            'admin.about.manage' => 'Quản lý trang giới thiệu',
+            'admin.home-widgets.manage' => 'Quản lý widget trang chủ',
+            'admin.faq.manage' => 'Quản lý FAQ',
             'admin.roles.view' => 'Xem vai trò và quyền',
             'admin.roles.create' => 'Tạo mới vai trò và gán quyền',
             'admin.roles.delete' => 'Xóa vai trò',
             'admin.security.manage' => 'Quản lý Google 2FA',
+            'admin.seo.manage' => 'Quản lý cấu hình SEO',
         ];
 
         $permissions = collect($permissionMap)->map(function (string $title, string $name) {
@@ -43,7 +51,7 @@ class BackendAccessSeeder extends Seeder
         $superAdmin->permissions()->sync($permissions->pluck('id')->all());
 
         $seoPermissions = $permissions
-            ->whereIn('name', ['admin.dashboard.view'])
+            ->whereIn('name', ['admin.dashboard.view', 'admin.seo.manage', 'admin.faq.manage', 'admin.about.manage', 'admin.home-widgets.manage'])
             ->pluck('id')
             ->all();
 

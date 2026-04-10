@@ -1,9 +1,12 @@
 <?php
 
+use App\Presentation\Http\Controllers\Backend\About\AboutPageController;
 use App\Presentation\Http\Controllers\Backend\Auth\LoginController;
 use App\Presentation\Http\Controllers\Backend\Auth\LogoutController;
 use App\Presentation\Http\Controllers\Backend\Auth\ShowLoginController;
 use App\Presentation\Http\Controllers\Backend\DashboardController;
+use App\Presentation\Http\Controllers\Backend\Faq\FaqController;
+use App\Presentation\Http\Controllers\Backend\HomeWidget\HomeWidgetController;
 use App\Presentation\Http\Controllers\Backend\Management\CreateRoleController;
 use App\Presentation\Http\Controllers\Backend\Management\CreateUserController;
 use App\Presentation\Http\Controllers\Backend\Management\DestroyRoleController;
@@ -11,6 +14,7 @@ use App\Presentation\Http\Controllers\Backend\Management\DestroyUserController;
 use App\Presentation\Http\Controllers\Backend\Management\EditRoleController;
 use App\Presentation\Http\Controllers\Backend\Management\EditUserController;
 use App\Presentation\Http\Controllers\Backend\Management\RoleManagementController;
+use App\Presentation\Http\Controllers\Backend\Management\ShopController;
 use App\Presentation\Http\Controllers\Backend\Management\StoreRoleController;
 use App\Presentation\Http\Controllers\Backend\Management\StoreUserController;
 use App\Presentation\Http\Controllers\Backend\Management\UpdateRoleController;
@@ -21,6 +25,7 @@ use App\Presentation\Http\Controllers\Backend\Security\EnableTwoFactorController
 use App\Presentation\Http\Controllers\Backend\Security\ShowTwoFactorChallengeController;
 use App\Presentation\Http\Controllers\Backend\Security\ShowTwoFactorSettingsController;
 use App\Presentation\Http\Controllers\Backend\Security\VerifyTwoFactorChallengeController;
+use App\Presentation\Http\Controllers\Backend\Seo\SeoController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('admin')->name('admin.')->group(function () {
@@ -51,50 +56,93 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::get('/users', UserManagementController::class)
                 ->middleware('permission:admin.users.view')
                 ->name('users.index');
-
             Route::get('/users/create', CreateUserController::class)
                 ->middleware('permission:admin.users.create')
                 ->name('users.create');
-
             Route::post('/users', StoreUserController::class)
                 ->middleware('permission:admin.users.create')
                 ->name('users.store');
-
             Route::get('/users/{user}/edit', EditUserController::class)
                 ->middleware('permission:admin.users.edit')
                 ->name('users.edit');
-
             Route::put('/users/{user}', UpdateUserController::class)
                 ->middleware('permission:admin.users.edit')
                 ->name('users.update');
-
             Route::delete('/users/{user}', DestroyUserController::class)
                 ->middleware('permission:admin.users.delete')
                 ->name('users.destroy');
 
+            Route::controller(ShopController::class)
+                ->middleware('permission:admin.shops.view')
+                ->group(function () {
+                    Route::get('/shops', 'index')->name('shops.index');
+                });
+            Route::controller(ShopController::class)
+                ->middleware('permission:admin.shops.create')
+                ->group(function () {
+                    Route::get('/shops/create', 'create')->name('shops.create');
+                    Route::post('/shops', 'store')->name('shops.store');
+                });
+            Route::controller(ShopController::class)
+                ->middleware('permission:admin.shops.edit')
+                ->group(function () {
+                    Route::get('/shops/{shop}/edit', 'edit')->name('shops.edit');
+                    Route::put('/shops/{shop}', 'update')->name('shops.update');
+                });
+            Route::delete('/shops/{shop}', [ShopController::class, 'destroy'])
+                ->middleware('permission:admin.shops.delete')
+                ->name('shops.destroy');
+
+            Route::get('/about-page', [AboutPageController::class, 'edit'])
+                ->middleware('permission:admin.about.manage')
+                ->name('about.edit');
+            Route::put('/about-page', [AboutPageController::class, 'update'])
+                ->middleware('permission:admin.about.manage')
+                ->name('about.update');
+
+            Route::get('/home-widgets', [HomeWidgetController::class, 'edit'])
+                ->middleware('permission:admin.home-widgets.manage')
+                ->name('home-widgets.edit');
+            Route::put('/home-widgets', [HomeWidgetController::class, 'update'])
+                ->middleware('permission:admin.home-widgets.manage')
+                ->name('home-widgets.update');
+
+            Route::controller(FaqController::class)
+                ->middleware('permission:admin.faq.manage')
+                ->group(function () {
+                    Route::get('/faq', 'index')->name('faq.index');
+                    Route::get('/faq/create', 'create')->name('faq.create');
+                    Route::post('/faq', 'store')->name('faq.store');
+                    Route::get('/faq/{faq}/edit', 'edit')->name('faq.edit');
+                    Route::put('/faq/{faq}', 'update')->name('faq.update');
+                    Route::delete('/faq/{faq}', 'destroy')->name('faq.destroy');
+                });
+
             Route::get('/roles', RoleManagementController::class)
                 ->middleware('permission:admin.roles.view')
                 ->name('roles.index');
-
             Route::get('/roles/create', CreateRoleController::class)
                 ->middleware('permission:admin.roles.create')
                 ->name('roles.create');
-
             Route::post('/roles', StoreRoleController::class)
                 ->middleware('permission:admin.roles.create')
                 ->name('roles.store');
-
             Route::get('/roles/{role}/edit', EditRoleController::class)
                 ->middleware('permission:admin.roles.create')
                 ->name('roles.edit');
-
             Route::put('/roles/{role}', UpdateRoleController::class)
                 ->middleware('permission:admin.roles.create')
                 ->name('roles.update');
-
             Route::delete('/roles/{role}', DestroyRoleController::class)
                 ->middleware('permission:admin.roles.delete')
                 ->name('roles.destroy');
+
+            Route::get('/seo', [SeoController::class, 'index'])
+                ->middleware('permission:admin.seo.manage')
+                ->name('seo.index');
+            Route::put('/seo', [SeoController::class, 'update'])
+                ->middleware('permission:admin.seo.manage')
+                ->name('seo.update');
         });
 
         Route::post('/logout', LogoutController::class)->name('logout');

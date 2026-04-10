@@ -3,10 +3,20 @@
 namespace App\Providers;
 
 use App\Domain\Auth\Contracts\BackendAuthenticatorInterface;
+use App\Domain\About\Contracts\AboutPageSettingRepositoryInterface;
+use App\Domain\Faq\Contracts\FaqRepositoryInterface;
+use App\Domain\HomeWidget\Contracts\HomeWidgetRepositoryInterface;
 use App\Domain\Map\Contracts\ShopMapRepositoryInterface;
+use App\Domain\Seo\Contracts\SeoSettingRepositoryInterface;
+use App\Domain\Shop\Contracts\ShopRepositoryInterface;
 use App\Domain\System\Contracts\SystemStatusRepositoryInterface;
 use App\Infrastructure\Auth\LaravelBackendAuthenticator;
+use App\Infrastructure\Persistence\About\EloquentAboutPageSettingRepository;
+use App\Infrastructure\Persistence\Faq\EloquentFaqRepository;
+use App\Infrastructure\Persistence\HomeWidget\EloquentHomeWidgetRepository;
 use App\Infrastructure\Persistence\Map\WordPressShopMapRepository;
+use App\Infrastructure\Persistence\Seo\EloquentSeoSettingRepository;
+use App\Infrastructure\Persistence\Shop\EloquentShopRepository;
 use App\Infrastructure\Persistence\System\LaravelSystemStatusRepository;
 use Illuminate\Support\ServiceProvider;
 
@@ -18,7 +28,12 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         $this->app->bind(BackendAuthenticatorInterface::class, LaravelBackendAuthenticator::class);
+        $this->app->bind(AboutPageSettingRepositoryInterface::class, EloquentAboutPageSettingRepository::class);
+        $this->app->bind(FaqRepositoryInterface::class, EloquentFaqRepository::class);
+        $this->app->bind(HomeWidgetRepositoryInterface::class, EloquentHomeWidgetRepository::class);
         $this->app->bind(ShopMapRepositoryInterface::class, WordPressShopMapRepository::class);
+        $this->app->bind(ShopRepositoryInterface::class, EloquentShopRepository::class);
+        $this->app->bind(SeoSettingRepositoryInterface::class, EloquentSeoSettingRepository::class);
         $this->app->bind(SystemStatusRepositoryInterface::class, LaravelSystemStatusRepository::class);
     }
 
