@@ -8,10 +8,10 @@
                 <div>
                     <div class="uk-card uk-card-default rounded-20 uk-overflow-hidden uk-position-relative">
                         <div class="uk-padding-small">
-                            <img src="{{ asset('frontend/embera/assets/images/Isolation_Mode.png') }}" alt="Product Icon">
+                            <img src="{{ asset('frontend/embera/assets/images/Isolation_Mode.png') }}" alt="Product Icon" loading="lazy" decoding="async" width="52" height="52">
                         </div>
                         <div class="uk-cover-container">
-                            <img src="{{ $station['image'] }}" alt="{{ $station['title'] }} {{ $station['subtitle'] }}" uk-cover>
+                            <img src="{{ $station['image'] }}" alt="{{ $station['title'] }} {{ $station['subtitle'] }}" loading="lazy" decoding="async" width="960" height="960" uk-cover>
                             <canvas width="500" height="500"></canvas>
                         </div>
                         <div class="uk-padding-small">
@@ -48,7 +48,11 @@
 
                         <div id="specs-{{ $index }}-mobile" class="uk-modal-container" uk-modal>
                             <div class="modal uk-card uk-card-default uk-card-body uk-width-large uk-margin-auto-vertical">
-                                <button class="uk-close uk-close-large" type="button" uk-close></button>
+                                <button class="uk-close" type="button" aria-label="{{ __('frontend.home.station_detail') }}">
+                                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                                        <path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    </svg>
+                                </button>
                                 <h4 class="uk-margin-small">{{ __('frontend.home.station_spec_title') }}</h4>
                                 <ul class="uk-list uk-list-divider">
                                     @foreach ($station['specs'] as $label => $value)

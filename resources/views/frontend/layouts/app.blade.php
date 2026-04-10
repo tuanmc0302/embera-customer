@@ -283,7 +283,7 @@
                     <div>
                         <figure>
                             <a href="{{ route($localizedRouteName('home')) }}">
-                                <img src="{{ asset('frontend/embera/assets/images/logo1.png') }}" alt="Embera logo">
+                                <img src="{{ asset('frontend/embera/assets/images/logo1.png') }}" alt="Embera logo" width="154" height="56" loading="lazy" decoding="async">
                             </a>
                         </figure>
                         <p class="footer__brand-description">{{ __('frontend.footer.brand_description') }}</p>
@@ -377,7 +377,6 @@
     </div>
 </div>
 <script src="{{ asset('frontend/embera/assets/dist/js/uikit.min.js') }}"></script>
-<script src="{{ asset('frontend/embera/assets/dist/js/uikit-icons.min.js') }}"></script>
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         document.querySelectorAll('[data-mobile-toggle]').forEach(function (button) {
