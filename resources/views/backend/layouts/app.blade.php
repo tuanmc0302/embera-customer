@@ -55,6 +55,7 @@
             color: white;
         }
     </style>
+    @stack('styles')
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-900">
     <div class="min-h-screen">
@@ -129,7 +130,6 @@
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
-    @stack('scripts')
     <script>
         document.addEventListener('DOMContentLoaded', function () {
             $('.js-select2').each(function () {
@@ -177,5 +177,6 @@
             });
         });
     </script>
+    @stack('scripts')
 </body>
 </html>

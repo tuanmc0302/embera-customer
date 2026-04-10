@@ -21,6 +21,10 @@ class BackendAccessSeeder extends Seeder
             'admin.shops.create' => 'Tạo mới điểm đặt máy',
             'admin.shops.edit' => 'Cập nhật điểm đặt máy',
             'admin.shops.delete' => 'Xóa điểm đặt máy',
+            'admin.news.view' => 'Xem danh sách bài viết',
+            'admin.news.create' => 'Tạo mới bài viết',
+            'admin.news.edit' => 'Cập nhật bài viết',
+            'admin.news.delete' => 'Xóa bài viết',
             'admin.about.manage' => 'Quản lý trang giới thiệu',
             'admin.home-widgets.manage' => 'Quản lý widget trang chủ',
             'admin.faq.manage' => 'Quản lý FAQ',
@@ -51,7 +55,16 @@ class BackendAccessSeeder extends Seeder
         $superAdmin->permissions()->sync($permissions->pluck('id')->all());
 
         $seoPermissions = $permissions
-            ->whereIn('name', ['admin.dashboard.view', 'admin.seo.manage', 'admin.faq.manage', 'admin.about.manage', 'admin.home-widgets.manage'])
+            ->whereIn('name', [
+                'admin.dashboard.view',
+                'admin.seo.manage',
+                'admin.faq.manage',
+                'admin.about.manage',
+                'admin.home-widgets.manage',
+                'admin.news.view',
+                'admin.news.create',
+                'admin.news.edit',
+            ])
             ->pluck('id')
             ->all();
 

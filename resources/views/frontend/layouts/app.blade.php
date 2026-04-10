@@ -1,5 +1,6 @@
 @php
     $currentRouteName = request()->route()?->getName() ?? 'frontend.home';
+    $currentRouteParameters = request()->route()?->parameters() ?? [];
     $isEnglish = str_starts_with($currentRouteName, 'frontend.en.');
     $currentPage = $isEnglish
         ? str_replace('frontend.en.', '', $currentRouteName)
@@ -7,21 +8,35 @@
     $localizedRouteName = fn (string $page) => ($isEnglish ? 'frontend.en.' : 'frontend.').$page;
     $englishRouteName = 'frontend.en.'.$currentPage;
     $vietnameseRouteName = 'frontend.'.$currentPage;
-    $englishUrl = \Illuminate\Support\Facades\Route::has($englishRouteName) ? route($englishRouteName) : route('frontend.en.home');
-    $vietnameseUrl = \Illuminate\Support\Facades\Route::has($vietnameseRouteName) ? route($vietnameseRouteName) : route('frontend.home');
+    $englishUrl = \Illuminate\Support\Facades\Route::has($englishRouteName)
+        ? route($englishRouteName, $currentRouteParameters)
+        : route('frontend.en.home');
+    $vietnameseUrl = \Illuminate\Support\Facades\Route::has($vietnameseRouteName)
+        ? route($vietnameseRouteName, $currentRouteParameters)
+        : route('frontend.home');
     $seo = \Illuminate\Support\Facades\Schema::hasTable('seo_settings')
         ? \App\Models\SeoSetting::query()
             ->where('page_key', $currentPage)
             ->where('locale', app()->getLocale())
             ->first()
         : null;
-    $seoTitle = $seo?->meta_title ?: \Illuminate\Support\Facades\View::yieldContent('title', __('frontend.meta.default'));
-    $seoDescription = $seo?->meta_description;
-    $seoKeywords = $seo?->meta_keywords;
-    $seoOgTitle = $seo?->og_title ?: $seoTitle;
-    $seoOgDescription = $seo?->og_description ?: $seoDescription;
-    $seoCanonical = $seo?->canonical_url ?: url()->current();
-    $seoRobots = $seo?->robots ?: 'index,follow';
+    $viewTitle = trim(\Illuminate\Support\Facades\View::yieldContent('title'));
+    $viewMetaTitle = trim(\Illuminate\Support\Facades\View::yieldContent('meta_title'));
+    $viewMetaDescription = trim(\Illuminate\Support\Facades\View::yieldContent('meta_description'));
+    $viewMetaKeywords = trim(\Illuminate\Support\Facades\View::yieldContent('meta_keywords'));
+    $viewOgTitle = trim(\Illuminate\Support\Facades\View::yieldContent('og_title'));
+    $viewOgDescription = trim(\Illuminate\Support\Facades\View::yieldContent('og_description'));
+    $viewOgImage = trim(\Illuminate\Support\Facades\View::yieldContent('og_image'));
+    $viewCanonical = trim(\Illuminate\Support\Facades\View::yieldContent('canonical_url'));
+    $viewRobots = trim(\Illuminate\Support\Facades\View::yieldContent('robots'));
+    $seoTitle = $viewMetaTitle ?: ($seo?->meta_title ?: ($viewTitle ?: __('frontend.meta.default')));
+    $seoDescription = $viewMetaDescription ?: $seo?->meta_description;
+    $seoKeywords = $viewMetaKeywords ?: $seo?->meta_keywords;
+    $seoOgTitle = $viewOgTitle ?: ($seo?->og_title ?: $seoTitle);
+    $seoOgDescription = $viewOgDescription ?: ($seo?->og_description ?: $seoDescription);
+    $seoOgImage = $viewOgImage;
+    $seoCanonical = $viewCanonical ?: ($seo?->canonical_url ?: url()->current());
+    $seoRobots = $viewRobots ?: ($seo?->robots ?: 'index,follow');
 @endphp
 <!DOCTYPE html>
 <html lang="{{ $isEnglish ? 'en' : 'vi' }}">
@@ -42,6 +57,9 @@
     <meta property="og:title" content="{{ $seoOgTitle }}">
     @if ($seoOgDescription)
         <meta property="og:description" content="{{ $seoOgDescription }}">
+    @endif
+    @if ($seoOgImage)
+        <meta property="og:image" content="{{ $seoOgImage }}">
     @endif
     <meta property="og:url" content="{{ $seoCanonical }}">
     <link rel="preconnect" href="https://fonts.googleapis.com">

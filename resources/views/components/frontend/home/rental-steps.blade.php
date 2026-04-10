@@ -39,17 +39,17 @@
     .rental-steps__flex-center.rental-steps__flex-column{ padding-left: 0px;}
     .rental-steps__flex-column { flex-direction: column; }
     .rental-steps__grid-match { align-items: stretch; }
-    .rental-steps__step-card { padding: 25px; margin: 15px; width: 100%; max-width: 500px; text-align: center; height: 100%; background: #fff; border-radius: 15px; box-shadow: 0 6px 15px rgba(0,0,0,.1); transition: transform .3s ease, box-shadow .3s ease; }
+    .rental-steps__step-card { padding: 22px 24px 20px; margin: 15px; width: 100%; max-width: 500px; text-align: center; height: 100%; background: #fff; border-radius: 15px; box-shadow: 0 6px 15px rgba(0,0,0,.1); transition: transform .3s ease, box-shadow .3s ease; }
     .rental-steps__step-card:hover { transform: translateY(-5px); box-shadow: 0 10px 20px rgba(0,0,0,.15); }
-    .rental-steps__step-number-container { position: relative; margin: 15px 0; }
-    .rental-steps__step-number { display: inline-block; padding: 10px 20px; background: #FCC04C; color: #fff; border-radius: 50px; font-weight: 600; box-shadow: 0 2px 5px rgba(0,0,0,.1); transition: transform .3s ease; }
+    .rental-steps__step-number-container { position: relative; margin: 12px 0 10px; }
+    .rental-steps__step-number { display: inline-block; padding: 8px 18px; background: #FCC04C; color: #fff; border-radius: 50px; font-weight: 600; box-shadow: 0 2px 5px rgba(0,0,0,.1); transition: transform .3s ease; }
     .rental-steps__step-card:hover .rental-steps__step-number { transform: scale(1.1); }
     .rental-steps__item-12 { margin: 0 auto; max-width: 90%; word-wrap: break-word; white-space: normal; text-align: center !important; }
     .rental-steps__text-content-center { text-align: center !important; line-height: 1.4; white-space: normal; }
     .rental-steps__text-content-left { text-align: left !important; line-height: 1.4; white-space: pre-wrap; }
-    .rental-steps__step-title { margin-bottom: 15px; }
+    .rental-steps__step-title { margin-bottom: 10px; line-height: 1.2; }
     .rental-steps__step-desc { margin-bottom: 0; }
-    .rental-steps__step-desc p { margin: 0 0 10px; }
+    .rental-steps__step-desc p { margin: 0 0 6px; }
     .rental-steps__step-desc p:last-child { margin-bottom: 0; }
     .rental-steps__card-img { margin: 0 auto; display: block; width: 100%; max-width: 400px; border-radius: 10px; }
     .rental-steps__fz-64 { font-size: 64px; }

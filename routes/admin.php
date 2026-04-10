@@ -20,6 +20,7 @@ use App\Presentation\Http\Controllers\Backend\Management\StoreUserController;
 use App\Presentation\Http\Controllers\Backend\Management\UpdateRoleController;
 use App\Presentation\Http\Controllers\Backend\Management\UpdateUserController;
 use App\Presentation\Http\Controllers\Backend\Management\UserManagementController;
+use App\Presentation\Http\Controllers\Backend\News\NewsArticleController;
 use App\Presentation\Http\Controllers\Backend\Security\DisableTwoFactorController;
 use App\Presentation\Http\Controllers\Backend\Security\EnableTwoFactorController;
 use App\Presentation\Http\Controllers\Backend\Security\ShowTwoFactorChallengeController;
@@ -117,6 +118,27 @@ Route::prefix('admin')->name('admin.')->group(function () {
                     Route::put('/faq/{faq}', 'update')->name('faq.update');
                     Route::delete('/faq/{faq}', 'destroy')->name('faq.destroy');
                 });
+
+            Route::controller(NewsArticleController::class)
+                ->middleware('permission:admin.news.view')
+                ->group(function () {
+                    Route::get('/news', 'index')->name('news.index');
+                });
+            Route::controller(NewsArticleController::class)
+                ->middleware('permission:admin.news.create')
+                ->group(function () {
+                    Route::get('/news/create', 'create')->name('news.create');
+                    Route::post('/news', 'store')->name('news.store');
+                });
+            Route::controller(NewsArticleController::class)
+                ->middleware('permission:admin.news.edit')
+                ->group(function () {
+                    Route::get('/news/{article}/edit', 'edit')->name('news.edit');
+                    Route::put('/news/{article}', 'update')->name('news.update');
+                });
+            Route::delete('/news/{article}', [NewsArticleController::class, 'destroy'])
+                ->middleware('permission:admin.news.delete')
+                ->name('news.destroy');
 
             Route::get('/roles', RoleManagementController::class)
                 ->middleware('permission:admin.roles.view')

@@ -32,6 +32,18 @@ return [
         'permission' => 'admin.shops.create',
     ],
     [
+        'title' => 'Danh sách bài viết',
+        'route' => 'admin.news.index',
+        'icon' => 'seo',
+        'permission' => 'admin.news.view',
+    ],
+    [
+        'title' => 'Thêm mới bài viết',
+        'route' => 'admin.news.create',
+        'icon' => 'seo',
+        'permission' => 'admin.news.create',
+    ],
+    [
         'title' => 'Cấu hình trang giới thiệu',
         'route' => 'admin.about.edit',
         'icon' => 'about',

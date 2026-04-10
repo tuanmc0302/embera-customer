@@ -8,19 +8,37 @@
     <section class="news-container uk-section">
         <div class="uk-container">
             <div class="uk-grid uk-child-width-1-3@m" uk-grid>
-                @foreach ($articles as $article)
+                @forelse ($articles as $article)
+                    @php
+                        $articleUrl = $locale === 'en'
+                            ? route('frontend.en.news.show', $article->slug)
+                            : route('frontend.news.show', $article->slug);
+                    @endphp
                     <div>
-                        <div class="uk-cover-container uk-background-muted uk-background-norepeat uk-background-center-center uk-background-cover">
-                            <img src="{{ $article['image'] }}" alt="{{ $article['title'] }}" uk-cover>
+                        <div class="uk-cover-container uk-background-muted uk-background-norepeat uk-background-center-center uk-background-cover rounded-20">
+                            <img src="{{ $article->thumbnail ?: asset('frontend/embera/assets/images/photo.jpg') }}" alt="{{ $article->title }}" loading="lazy" decoding="async" uk-cover>
                             <canvas width="405" height="260"></canvas>
-                            <a class="uk-position-cover" href="{{ $article['href'] }}"></a>
+                            <a class="uk-position-cover" href="{{ $articleUrl }}"></a>
                         </div>
                         <h3 style="margin-top: 12px; font-size: 18px; text-transform: uppercase; font-weight: 700; line-height: 1.55; color: #1d4588;">
-                            <a href="{{ $article['href'] }}" style="color: inherit; text-decoration: none;">{{ $article['title'] }}</a>
+                            <a href="{{ $articleUrl }}" style="color: inherit; text-decoration: none;">{{ $article->title }}</a>
                         </h3>
+                        @if ($article->excerpt)
+                            <p class="uk-margin-small-top text-414141 lh-160">{{ $article->excerpt }}</p>
+                        @endif
                     </div>
-                @endforeach
+                @empty
+                    <div class="uk-width-1-1">
+                        <p class="uk-text-center text-414141">{{ $locale === 'en' ? 'No published articles yet.' : 'Chưa có bài viết nào được xuất bản.' }}</p>
+                    </div>
+                @endforelse
             </div>
+
+            @if ($articles->hasPages())
+                <div class="uk-margin-large-top">
+                    {{ $articles->links() }}
+                </div>
+            @endif
         </div>
     </section>
 @endsection
