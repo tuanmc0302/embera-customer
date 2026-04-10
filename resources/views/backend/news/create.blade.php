@@ -14,7 +14,7 @@
 
         <x-backend.alert class="mt-6" type="error" :message="$errors->first()" />
 
-        <form method="POST" action="{{ route('admin.news.store') }}" class="mt-8 space-y-6">
+        <form method="POST" action="{{ route('admin.news.store') }}" enctype="multipart/form-data" class="mt-8 space-y-6">
             @csrf
             @include('backend.news.form')
 

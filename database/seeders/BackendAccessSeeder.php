@@ -25,6 +25,10 @@ class BackendAccessSeeder extends Seeder
             'admin.news.create' => 'Tạo mới bài viết',
             'admin.news.edit' => 'Cập nhật bài viết',
             'admin.news.delete' => 'Xóa bài viết',
+            'admin.news-categories.view' => 'Xem danh mục bài viết',
+            'admin.news-categories.create' => 'Tạo mới danh mục bài viết',
+            'admin.news-categories.edit' => 'Cập nhật danh mục bài viết',
+            'admin.news-categories.delete' => 'Xóa danh mục bài viết',
             'admin.about.manage' => 'Quản lý trang giới thiệu',
             'admin.home-widgets.manage' => 'Quản lý widget trang chủ',
             'admin.faq.manage' => 'Quản lý FAQ',
@@ -33,6 +37,7 @@ class BackendAccessSeeder extends Seeder
             'admin.roles.delete' => 'Xóa vai trò',
             'admin.security.manage' => 'Quản lý Google 2FA',
             'admin.seo.manage' => 'Quản lý cấu hình SEO',
+            'admin.settings.manage' => 'Quáº£n lÃ½ cáº¥u hÃ¬nh chung',
         ];
 
         $permissions = collect($permissionMap)->map(function (string $title, string $name) {
@@ -64,6 +69,10 @@ class BackendAccessSeeder extends Seeder
                 'admin.news.view',
                 'admin.news.create',
                 'admin.news.edit',
+                'admin.news-categories.view',
+                'admin.news-categories.create',
+                'admin.news-categories.edit',
+                'admin.settings.manage',
             ])
             ->pluck('id')
             ->all();

@@ -5,6 +5,7 @@ namespace App\Presentation\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use App\UseCases\News\FindPublishedNewsArticle;
 use App\UseCases\News\GetPublishedNewsArticles;
+use App\UseCases\News\GetRelatedPublishedNewsArticles;
 use App\UseCases\Seo\GetSeoPageTitle;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
@@ -14,6 +15,7 @@ class NewsController extends Controller
     public function __construct(
         private readonly GetPublishedNewsArticles $getPublishedNewsArticles,
         private readonly FindPublishedNewsArticle $findPublishedNewsArticle,
+        private readonly GetRelatedPublishedNewsArticles $getRelatedPublishedNewsArticles,
         private readonly GetSeoPageTitle $getSeoPageTitle,
     ) {
     }
@@ -46,6 +48,7 @@ class NewsController extends Controller
                 'image' => $article->thumbnail ?: asset('frontend/embera/assets/images/photo.jpg'),
             ],
             'canonicalUrl' => $request->url(),
+            'relatedArticles' => $this->getRelatedPublishedNewsArticles->handle($article),
         ]);
     }
 

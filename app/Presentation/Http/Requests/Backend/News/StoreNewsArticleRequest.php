@@ -3,7 +3,6 @@
 namespace App\Presentation\Http\Requests\Backend\News;
 
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
 class StoreNewsArticleRequest extends FormRequest
 {
@@ -16,18 +15,15 @@ class StoreNewsArticleRequest extends FormRequest
     {
         return [
             'locale' => ['required', 'in:vi,en'],
+            'category_id' => ['nullable', 'integer', 'exists:news_categories,id'],
             'title' => ['required', 'string', 'max:255'],
-            'slug' => [
-                'nullable',
-                'string',
-                'max:255',
-                Rule::unique('news_articles', 'slug'),
-            ],
+            'slug' => ['nullable', 'string', 'max:255'],
             'excerpt' => ['nullable', 'string', 'max:500'],
-            'thumbnail' => ['nullable', 'string', 'max:2048'],
+            'thumbnail' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp,gif', 'max:5120'],
             'content' => ['nullable', 'string'],
-            'is_published' => ['nullable', 'boolean'],
-            'published_at' => ['nullable', 'date'],
+            'status' => ['nullable', 'boolean'],
+            'display_status' => ['nullable', 'boolean'],
+            'sort_order' => ['nullable', 'integer', 'min:0'],
             'meta_title' => ['nullable', 'string', 'max:255'],
             'meta_description' => ['nullable', 'string'],
             'meta_keywords' => ['nullable', 'string', 'max:255'],
@@ -42,7 +38,9 @@ class StoreNewsArticleRequest extends FormRequest
     protected function prepareForValidation(): void
     {
         $this->merge([
-            'is_published' => $this->boolean('is_published'),
+            'status' => $this->boolean('status'),
+            'display_status' => $this->has('display_status') ? $this->boolean('display_status') : true,
+            'sort_order' => $this->input('sort_order', 0),
         ]);
     }
 }

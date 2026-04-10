@@ -4,12 +4,14 @@ namespace App\UseCases\News;
 
 use App\Domain\News\Contracts\NewsArticleRepositoryInterface;
 use App\Models\NewsArticle;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Str;
 
 class CreateNewsArticle
 {
     public function __construct(
         private readonly NewsArticleRepositoryInterface $newsArticleRepository,
+        private readonly StoreNewsThumbnail $storeNewsThumbnail,
     ) {
     }
 
@@ -20,19 +22,26 @@ class CreateNewsArticle
 
     private function normalize(array $data): array
     {
-        $slug = $data['slug'] ?: Str::slug($data['title']);
+        $title = trim($data['title']);
+        $slug = $this->generateUniqueSlug($data['slug'] ?: $title);
+        $metaTitle = trim((string) ($data['meta_title'] ?? '')) ?: $title;
+        $metaDescription = trim((string) ($data['meta_description'] ?? '')) ?: $title;
+        $thumbnail = $this->resolveThumbnail($data['thumbnail'] ?? null, $slug);
 
         return [
             'locale' => $data['locale'],
-            'title' => $data['title'],
+            'title' => $title,
+            'author_name' => trim((string) ($data['author_name'] ?? '')) ?: 'Embera',
+            'category_id' => $data['category_id'] ?? null,
             'slug' => $slug,
             'excerpt' => $data['excerpt'] ?: null,
-            'thumbnail' => $data['thumbnail'] ?: null,
+            'thumbnail' => $thumbnail,
             'content' => $data['content'] ?: null,
-            'is_published' => (bool) ($data['is_published'] ?? false),
-            'published_at' => $data['published_at'] ?: null,
-            'meta_title' => $data['meta_title'] ?: null,
-            'meta_description' => $data['meta_description'] ?: null,
+            'status' => (bool) ($data['status'] ?? false),
+            'display_status' => (bool) ($data['display_status'] ?? true),
+            'sort_order' => (int) ($data['sort_order'] ?? 0),
+            'meta_title' => $metaTitle,
+            'meta_description' => $metaDescription,
             'meta_keywords' => $data['meta_keywords'] ?: null,
             'og_title' => $data['og_title'] ?: null,
             'og_description' => $data['og_description'] ?: null,
@@ -40,5 +49,28 @@ class CreateNewsArticle
             'canonical_url' => $data['canonical_url'] ?: null,
             'robots' => $data['robots'] ?: 'index,follow',
         ];
+    }
+
+    private function generateUniqueSlug(string $value): string
+    {
+        $baseSlug = Str::slug($value) ?: 'bai-viet';
+        $slug = $baseSlug;
+        $suffix = 1;
+
+        while ($this->newsArticleRepository->slugExists($slug)) {
+            $slug = $baseSlug.'-'.$suffix;
+            $suffix++;
+        }
+
+        return $slug;
+    }
+
+    private function resolveThumbnail(mixed $thumbnail, string $slug): ?string
+    {
+        if (! $thumbnail instanceof UploadedFile) {
+            return null;
+        }
+
+        return $this->storeNewsThumbnail->handle($thumbnail, $slug)['url'];
     }
 }

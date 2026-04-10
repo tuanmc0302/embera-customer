@@ -20,6 +20,11 @@
                             <canvas width="405" height="260"></canvas>
                             <a class="uk-position-cover" href="{{ $articleUrl }}"></a>
                         </div>
+                        <div class="uk-margin-small-top text-667085" style="font-size: 14px; line-height: 1.6;">
+                            {{ $article->created_at?->format('d/m/Y H:i') }}
+                            <span class="uk-margin-small-left uk-margin-small-right">•</span>
+                            {{ app()->getLocale() === 'en' ? 'By' : 'Bởi' }} {{ $article->author_name ?: 'Embera' }}
+                        </div>
                         <h3 style="margin-top: 12px; font-size: 18px; text-transform: uppercase; font-weight: 700; line-height: 1.55; color: #1d4588;">
                             <a href="{{ $articleUrl }}" style="color: inherit; text-decoration: none;">{{ $article->title }}</a>
                         </h3>

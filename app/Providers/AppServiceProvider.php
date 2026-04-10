@@ -8,6 +8,11 @@ use App\Domain\Faq\Contracts\FaqRepositoryInterface;
 use App\Domain\HomeWidget\Contracts\HomeWidgetRepositoryInterface;
 use App\Domain\Map\Contracts\ShopMapRepositoryInterface;
 use App\Domain\News\Contracts\NewsArticleRepositoryInterface;
+use App\Domain\News\Contracts\NewsCategoryRepositoryInterface;
+use App\Domain\News\Contracts\NewsEditorImageStorageInterface;
+use App\Domain\News\Contracts\NewsThumbnailStorageInterface;
+use App\Domain\Setting\Contracts\SettingAssetStorageInterface;
+use App\Domain\Setting\Contracts\SiteSettingRepositoryInterface;
 use App\Domain\Seo\Contracts\SeoSettingRepositoryInterface;
 use App\Domain\Shop\Contracts\ShopRepositoryInterface;
 use App\Domain\System\Contracts\SystemStatusRepositoryInterface;
@@ -17,9 +22,15 @@ use App\Infrastructure\Persistence\Faq\EloquentFaqRepository;
 use App\Infrastructure\Persistence\HomeWidget\EloquentHomeWidgetRepository;
 use App\Infrastructure\Persistence\Map\WordPressShopMapRepository;
 use App\Infrastructure\Persistence\News\EloquentNewsArticleRepository;
+use App\Infrastructure\Persistence\News\EloquentNewsCategoryRepository;
+use App\Infrastructure\Persistence\News\LocalNewsEditorImageStorage;
+use App\Infrastructure\Persistence\News\LocalNewsThumbnailStorage;
+use App\Infrastructure\Persistence\Setting\EloquentSiteSettingRepository;
+use App\Infrastructure\Persistence\Setting\LocalSettingAssetStorage;
 use App\Infrastructure\Persistence\Seo\EloquentSeoSettingRepository;
 use App\Infrastructure\Persistence\Shop\EloquentShopRepository;
 use App\Infrastructure\Persistence\System\LaravelSystemStatusRepository;
+use App\Support\SiteSettingsManager;
 use Illuminate\Support\ServiceProvider;
 
 class AppServiceProvider extends ServiceProvider
@@ -35,9 +46,15 @@ class AppServiceProvider extends ServiceProvider
         $this->app->bind(HomeWidgetRepositoryInterface::class, EloquentHomeWidgetRepository::class);
         $this->app->bind(ShopMapRepositoryInterface::class, WordPressShopMapRepository::class);
         $this->app->bind(NewsArticleRepositoryInterface::class, EloquentNewsArticleRepository::class);
+        $this->app->bind(NewsCategoryRepositoryInterface::class, EloquentNewsCategoryRepository::class);
+        $this->app->bind(NewsEditorImageStorageInterface::class, LocalNewsEditorImageStorage::class);
+        $this->app->bind(NewsThumbnailStorageInterface::class, LocalNewsThumbnailStorage::class);
+        $this->app->bind(SiteSettingRepositoryInterface::class, EloquentSiteSettingRepository::class);
+        $this->app->bind(SettingAssetStorageInterface::class, LocalSettingAssetStorage::class);
         $this->app->bind(ShopRepositoryInterface::class, EloquentShopRepository::class);
         $this->app->bind(SeoSettingRepositoryInterface::class, EloquentSeoSettingRepository::class);
         $this->app->bind(SystemStatusRepositoryInterface::class, LaravelSystemStatusRepository::class);
+        $this->app->singleton(SiteSettingsManager::class, fn ($app) => new SiteSettingsManager($app->make(SiteSettingRepositoryInterface::class)));
     }
 
     /**
@@ -45,6 +62,6 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        //
+        require_once app_path('Support/helpers.php');
     }
 }

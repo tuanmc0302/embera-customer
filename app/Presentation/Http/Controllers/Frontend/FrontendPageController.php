@@ -103,6 +103,8 @@ class FrontendPageController extends Controller
             'benefitsTitle' => __('frontend.pages.partner.benefits_title'),
             'benefits' => trans('frontend.pages.partner.benefits'),
             'openLetterImage' => asset('frontend/embera/assets/images/photo.jpg'),
+            'proposalText' => app()->getLocale() === 'en' ? 'Proposal for cooperation' : 'Đề xuất hợp tác',
+            'proposalUrl' => asset('documents/cooperation/de-xuat-hop-tac.pdf'),
         ]);
     }
 

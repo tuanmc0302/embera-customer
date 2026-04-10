@@ -15,7 +15,7 @@
         <x-backend.alert class="mt-6" :message="session('status')" />
         <x-backend.alert class="mt-4" type="error" :message="$errors->first()" />
 
-        <form method="POST" action="{{ route('admin.news.update', $article) }}" class="mt-8 space-y-6">
+        <form method="POST" action="{{ route('admin.news.update', $article) }}" enctype="multipart/form-data" class="mt-8 space-y-6">
             @csrf
             @method('PUT')
             @include('backend.news.form')

@@ -21,12 +21,14 @@ use App\Presentation\Http\Controllers\Backend\Management\UpdateRoleController;
 use App\Presentation\Http\Controllers\Backend\Management\UpdateUserController;
 use App\Presentation\Http\Controllers\Backend\Management\UserManagementController;
 use App\Presentation\Http\Controllers\Backend\News\NewsArticleController;
+use App\Presentation\Http\Controllers\Backend\News\NewsCategoryController;
 use App\Presentation\Http\Controllers\Backend\Security\DisableTwoFactorController;
 use App\Presentation\Http\Controllers\Backend\Security\EnableTwoFactorController;
 use App\Presentation\Http\Controllers\Backend\Security\ShowTwoFactorChallengeController;
 use App\Presentation\Http\Controllers\Backend\Security\ShowTwoFactorSettingsController;
 use App\Presentation\Http\Controllers\Backend\Security\VerifyTwoFactorChallengeController;
 use App\Presentation\Http\Controllers\Backend\Seo\SeoController;
+use App\Presentation\Http\Controllers\Backend\Setting\SiteSettingController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('admin')->name('admin.')->group(function () {
@@ -129,16 +131,39 @@ Route::prefix('admin')->name('admin.')->group(function () {
                 ->group(function () {
                     Route::get('/news/create', 'create')->name('news.create');
                     Route::post('/news', 'store')->name('news.store');
+                    Route::post('/news/upload-image', 'uploadImage')->name('news.upload-image');
                 });
             Route::controller(NewsArticleController::class)
                 ->middleware('permission:admin.news.edit')
                 ->group(function () {
                     Route::get('/news/{article}/edit', 'edit')->name('news.edit');
                     Route::put('/news/{article}', 'update')->name('news.update');
+                    Route::patch('/news/{article}/order', 'updateOrder')->name('news.update-order');
                 });
             Route::delete('/news/{article}', [NewsArticleController::class, 'destroy'])
                 ->middleware('permission:admin.news.delete')
                 ->name('news.destroy');
+
+            Route::controller(NewsCategoryController::class)
+                ->middleware('permission:admin.news-categories.view')
+                ->group(function () {
+                    Route::get('/news-categories', 'index')->name('news-categories.index');
+                });
+            Route::controller(NewsCategoryController::class)
+                ->middleware('permission:admin.news-categories.create')
+                ->group(function () {
+                    Route::get('/news-categories/create', 'create')->name('news-categories.create');
+                    Route::post('/news-categories', 'store')->name('news-categories.store');
+                });
+            Route::controller(NewsCategoryController::class)
+                ->middleware('permission:admin.news-categories.edit')
+                ->group(function () {
+                    Route::get('/news-categories/{category}/edit', 'edit')->name('news-categories.edit');
+                    Route::put('/news-categories/{category}', 'update')->name('news-categories.update');
+                });
+            Route::delete('/news-categories/{category}', [NewsCategoryController::class, 'destroy'])
+                ->middleware('permission:admin.news-categories.delete')
+                ->name('news-categories.destroy');
 
             Route::get('/roles', RoleManagementController::class)
                 ->middleware('permission:admin.roles.view')
@@ -165,6 +190,13 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::put('/seo', [SeoController::class, 'update'])
                 ->middleware('permission:admin.seo.manage')
                 ->name('seo.update');
+
+            Route::get('/settings', [SiteSettingController::class, 'index'])
+                ->middleware('permission:admin.settings.manage')
+                ->name('settings.index');
+            Route::put('/settings', [SiteSettingController::class, 'update'])
+                ->middleware('permission:admin.settings.manage')
+                ->name('settings.update');
         });
 
         Route::post('/logout', LogoutController::class)->name('logout');

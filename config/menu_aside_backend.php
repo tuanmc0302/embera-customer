@@ -38,6 +38,18 @@ return [
         'permission' => 'admin.news.view',
     ],
     [
+        'title' => 'Danh mục bài viết',
+        'route' => 'admin.news-categories.index',
+        'icon' => 'seo',
+        'permission' => 'admin.news-categories.view',
+    ],
+    [
+        'title' => 'Thêm mới danh mục',
+        'route' => 'admin.news-categories.create',
+        'icon' => 'seo',
+        'permission' => 'admin.news-categories.create',
+    ],
+    [
         'title' => 'Thêm mới bài viết',
         'route' => 'admin.news.create',
         'icon' => 'seo',
@@ -83,5 +95,11 @@ return [
         'route' => 'admin.seo.index',
         'icon' => 'seo',
         'permission' => 'admin.seo.manage',
+    ],
+    [
+        'title' => 'Cáº¥u hÃ¬nh chung',
+        'route' => 'admin.settings.index',
+        'icon' => 'settings',
+        'permission' => 'admin.settings.manage',
     ],
 ];
