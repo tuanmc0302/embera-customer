@@ -16,7 +16,7 @@
                             <h3 class="rental-steps__step-number uk-margin-remove-bottom item-31-r rental-steps__fz-24 rental-steps__text-172C55 lh-0875 uk-text-center">{{ app()->getLocale() === 'en' ? 'Step' : 'Bước' }} {{ $index + 1 }}</h3>
                         </div>
                         <div class="rental-steps__item-12 rental-steps__fz-32 raleway-700 rental-steps__text-FCC04C lh-116 uk-text-center rental-steps__text-content-center rental-steps__step-title">{{ $step['title'] }}</div>
-                        <div class="rental-steps__item-12 rental-steps__text-333 rental-steps__fz-18 lh-135 rental-steps__text-content-left rental-steps__step-desc">
+                        <div class="item-rental-steps">
                             @foreach (preg_split("/\r\n|\r|\n/", (string) $step['description']) as $line)
                                 @if (trim($line) !== '')
                                     <p>{{ $line }}</p>
@@ -31,6 +31,7 @@
 </div>
 
 <style>
+    .item-rental-steps{ margin-top: 12px; color: #333; font-size: 18px; line-height: 1.4; text-align: center; }
     .rental-steps.uk-section-default { background: #f8f9fa; padding: 60px 0; }
     .rental-steps__container { padding-left: 15px !important; padding-right: 15px !important; max-width: 1200px; margin-left: auto !important; margin-right: auto !important; }
     .rental-steps__text-shadow { text-shadow: 1px 1px 3px rgba(0,0,0,.1); }
