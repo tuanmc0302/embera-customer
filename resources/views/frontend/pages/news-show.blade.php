@@ -60,7 +60,7 @@
                                     @endphp
                                     <div>
                                         <div class="uk-cover-container uk-background-muted rounded-20">
-                                            <img src="{{ $relatedArticle->thumbnail ?: asset('frontend/embera/assets/images/photo.jpg') }}" alt="{{ $relatedArticle->title }}" loading="lazy" decoding="async" uk-cover>
+                                            <img src="{{ $relatedArticle->thumbnail ?: asset('frontend/embera/assets/images/photo.jpg') }}" alt="{{ $relatedArticle->title }}" loading="lazy" decoding="async" width="405" height="240" uk-cover>
                                             <canvas width="405" height="240"></canvas>
                                             <a href="{{ $relatedUrl }}" class="uk-position-cover"></a>
                                         </div>

@@ -16,7 +16,7 @@
                     @endphp
                     <div>
                         <div class="uk-cover-container uk-background-muted uk-background-norepeat uk-background-center-center uk-background-cover rounded-20">
-                            <img src="{{ $article->thumbnail ?: asset('frontend/embera/assets/images/photo.jpg') }}" alt="{{ $article->title }}" loading="lazy" decoding="async" uk-cover>
+                            <img src="{{ $article->thumbnail ?: asset('frontend/embera/assets/images/photo.jpg') }}" alt="{{ $article->title }}" loading="lazy" decoding="async" width="405" height="260" uk-cover>
                             <canvas width="405" height="260"></canvas>
                             <a class="uk-position-cover" href="{{ $articleUrl }}"></a>
                         </div>

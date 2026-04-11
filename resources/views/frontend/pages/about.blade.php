@@ -9,7 +9,7 @@
         <div class="uk-container">
             <div class="uk-flex-center uk-flex-middle" uk-grid>
                 <div>
-                    <img src="{{ $hero['image'] }}" alt="{{ $hero['title'] }}">
+                    <img src="{{ $hero['image'] }}" alt="{{ $hero['title'] }}" width="640" height="360" loading="lazy" decoding="async">
                 </div>
                 <div>
                     <div class="about__quote" style="max-width: 461px; font-size: 36px; font-weight: 700; line-height: 1.35; color: #474747; text-align: center;">

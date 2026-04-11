@@ -11,7 +11,7 @@
                 @foreach ($supports as $support)
                     <div style="text-align: center;">
                         <a href="{{ $support['href'] }}" target="_blank" rel="noopener">
-                            <img src="{{ $support['image'] }}" alt="{{ $support['title'] }}" style="width: 160px; height: 160px; object-fit: contain;">
+                            <img src="{{ $support['image'] }}" alt="{{ $support['title'] }}" width="160" height="160" loading="lazy" decoding="async" style="width: 160px; height: 160px; object-fit: contain;">
                         </a>
                         <div style="margin-top: 14px; font-size: 22px; font-weight: 700; color: #fff;">{{ $support['title'] }}</div>
                     </div>

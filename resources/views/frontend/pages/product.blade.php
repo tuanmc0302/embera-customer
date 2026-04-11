@@ -21,8 +21,8 @@
                     </div>
                 </div>
             </div>
-            <img src="{{ $hero['catImage'] }}" alt="Mascot" style="position: absolute; bottom: -250px; left: 320px; width: 520px; z-index: 3; pointer-events: none;">
-            <img src="{{ $hero['pinImage'] }}" alt="Pin Embera" style="position: absolute; top: -5px; right: 138px; width: 680px; max-width: 100%; z-index: 2; pointer-events: none;">
+            <img src="{{ $hero['catImage'] }}" alt="Mascot" width="520" height="520" loading="lazy" decoding="async" style="position: absolute; bottom: -250px; left: 320px; width: 520px; z-index: 3; pointer-events: none;">
+            <img src="{{ $hero['pinImage'] }}" alt="Pin Embera" width="680" height="680" loading="lazy" decoding="async" style="position: absolute; top: -5px; right: 138px; width: 680px; max-width: 100%; z-index: 2; pointer-events: none;">
         </div>
         <div style="background: linear-gradient(90deg, #E9E22E 0%, #FCC14C 100%); height: 180px; position: relative; z-index: 1;"></div>
     </section>

@@ -85,9 +85,16 @@
     @if ($siteFavicon)
         <link rel="icon" href="{{ $siteFavicon }}">
     @endif
+    <link rel="dns-prefetch" href="//fonts.googleapis.com">
+    <link rel="dns-prefetch" href="//fonts.gstatic.com">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://player.vimeo.com" crossorigin>
+    @if ($currentPage === 'home')
+        <link rel="dns-prefetch" href="//player.vimeo.com">
+        <link rel="preconnect" href="https://player.vimeo.com" crossorigin>
+    @endif
+    <link rel="preload" href="{{ asset('frontend/embera/assets/dist/css/uikit.min.css') }}" as="style">
+    <link rel="preload" href="{{ asset('frontend/embera/assets/style.css') }}" as="style">
     <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="{{ asset('frontend/embera/assets/dist/css/uikit.min.css') }}">
     <link rel="stylesheet" href="{{ asset('frontend/embera/assets/style.css') }}">
@@ -231,7 +238,7 @@
                 <div uk-navbar>
                     <div class="uk-navbar-left">
                         <a href="{{ route($localizedRouteName('home')) }}" class="uk-navbar-item uk-logo header__brand">
-                            <img src="{{ $siteLogo }}" alt="Embera">
+                            <img src="{{ $siteLogo }}" alt="Embera" width="220" height="63" decoding="async" fetchpriority="high">
                         </a>
                     </div>
                     <div class="uk-navbar-center">

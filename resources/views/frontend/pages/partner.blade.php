@@ -63,7 +63,7 @@
                     <div class="partner__item">
                         <div class="uk-card uk-card-default rounded-20 uk-overflow-hidden">
                             <div class="uk-padding-small">
-                                <img src="{{ asset('frontend/embera/assets/images/Isolation_Mode.png') }}" alt="{{ $benefit['title'] }}">
+                                <img src="{{ asset('frontend/embera/assets/images/Isolation_Mode.png') }}" alt="{{ $benefit['title'] }}" width="32" height="32" loading="lazy" decoding="async">
                             </div>
                             <div class="uk-padding-small uk-light partner__item__box">
                                 <h3 class="fz-40 raleway-800 lh-117 partner__item__title">{{ $benefit['title'] }}</h3>
@@ -80,6 +80,8 @@
                     src="{{ $openLetterImage }}"
                     alt="{{ __('frontend.pages.partner.open_letter') }}"
                     class="uk-border-rounded uk-box-shadow-medium"
+                    width="1200"
+                    height="675"
                     style="max-width: 100%; height: auto;"
                     loading="lazy"
                     decoding="async"

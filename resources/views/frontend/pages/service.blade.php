@@ -13,14 +13,14 @@
                 </div>
             </div>
 
-            <img src="{{ $hero['pinImage'] }}" alt="Pin Embera" style="width: 700px; max-width: 100%; position: absolute; bottom: -205px; right: 60px;">
+            <img src="{{ $hero['pinImage'] }}" alt="Pin Embera" width="700" height="700" loading="lazy" decoding="async" style="width: 700px; max-width: 100%; position: absolute; bottom: -205px; right: 60px;">
         </div>
 
         <div class="uk-container uk-section-small" style="margin-top: 100px;">
             <div class="uk-grid-medium uk-child-width-1-2@m" uk-grid>
                 @foreach ($cards as $index => $card)
                     <div style="{{ $index === 1 ? 'margin-top: 140px;' : '' }}">
-                        <img src="{{ $card }}" alt="{{ __('frontend.pages.service.image_alt') }}" style="border-radius: 20px; width: 100%; height: auto; max-width: 100%;">
+                        <img src="{{ $card }}" alt="{{ __('frontend.pages.service.image_alt') }}" width="640" height="420" loading="lazy" decoding="async" style="border-radius: 20px; width: 100%; height: auto; max-width: 100%;">
                     </div>
                 @endforeach
             </div>
