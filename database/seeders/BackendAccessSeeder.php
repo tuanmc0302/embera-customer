@@ -60,12 +60,18 @@ class BackendAccessSeeder extends Seeder
             ['title' => 'Quản trị hệ thống'],
         );
 
+        $adminRole = Role::query()->updateOrCreate(
+            ['name' => 'admin'],
+            ['title' => 'Admin'],
+        );
+
         $seoRole = Role::query()->updateOrCreate(
             ['name' => 'seo'],
             ['title' => 'SEO'],
         );
 
         $superAdmin->permissions()->sync($permissions->pluck('id')->all());
+        $adminRole->permissions()->sync($permissions->pluck('id')->all());
 
         $seoPermissions = $permissions
             ->whereIn('name', [

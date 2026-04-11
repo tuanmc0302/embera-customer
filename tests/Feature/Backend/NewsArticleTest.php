@@ -64,7 +64,7 @@ class NewsArticleTest extends TestCase
 
         $this->assertNotNull($article);
         $this->assertNotNull($article->thumbnail);
-        $this->assertStringContainsString('/media/news/thumbnails/', $article->thumbnail);
+        $this->assertStringContainsString('/storage/news/thumbnails/', $article->thumbnail);
         $this->assertStringContainsString('bai-viet-moi', $article->thumbnail);
     }
 
