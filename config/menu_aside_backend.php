@@ -142,6 +142,12 @@ return [
                 'route' => 'admin.two-factor.settings',
                 'icon' => 'shield',
             ],
+            [
+                'title' => 'Lưu lượng traffic',
+                'route' => 'admin.traffic.index',
+                'icon' => 'chart',
+                'permission' => 'admin.traffic.view',
+            ],
         ],
     ],
 ];

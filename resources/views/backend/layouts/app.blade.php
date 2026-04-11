@@ -62,6 +62,7 @@
         'shield' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-5 w-5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l7 3v6c0 4.5-2.9 7.74-7 9-4.1-1.26-7-4.5-7-9V6l7-3Z"/><path stroke-linecap="round" stroke-linejoin="round" d="m9.5 12 1.7 1.7L14.8 10"/></svg>',
         'seo' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-5 w-5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h10M4 18h8"/><path stroke-linecap="round" stroke-linejoin="round" d="m17 14 3 3m0-3-3 3"/></svg>',
         'settings' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-5 w-5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v3m0 12v3m9-9h-3M6 12H3m15.36-6.36-2.12 2.12M7.76 16.24l-2.12 2.12m0-12.72 2.12 2.12m10.6 8.48 2.12 2.12"/><circle cx="12" cy="12" r="3.5"/></svg>',
+        'chart' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-5 w-5"><path stroke-linecap="round" stroke-linejoin="round" d="M4 20h16"/><path stroke-linecap="round" stroke-linejoin="round" d="M7 16v-5"/><path stroke-linecap="round" stroke-linejoin="round" d="M12 16V8"/><path stroke-linecap="round" stroke-linejoin="round" d="M17 16V4"/></svg>',
     ];
 @endphp
 <!DOCTYPE html>

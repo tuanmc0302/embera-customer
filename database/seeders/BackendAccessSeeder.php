@@ -38,6 +38,7 @@ class BackendAccessSeeder extends Seeder
             'admin.security.manage' => 'Quản lý Google 2FA',
             'admin.seo.manage' => 'Quản lý cấu hình SEO',
             'admin.settings.manage' => 'Quản lý cấu hình chung',
+            'admin.traffic.view' => 'Xem lưu lượng truy cập',
             'admin.guides.view' => 'Xem danh sách guide thuê trả pin',
             'admin.guides.create' => 'Tạo mới guide thuê trả pin',
             'admin.guides.edit' => 'Cập nhật guide thuê trả pin',
@@ -76,6 +77,7 @@ class BackendAccessSeeder extends Seeder
         $seoPermissions = $permissions
             ->whereIn('name', [
                 'admin.dashboard.view',
+                'admin.traffic.view',
                 'admin.seo.manage',
                 'admin.settings.manage',
                 'admin.faq.manage',

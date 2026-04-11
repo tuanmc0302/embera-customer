@@ -74,5 +74,23 @@ return [
                 ],
             ],
         ],
+        [
+            'title' => 'Google Analytics 4',
+            'description' => 'Cấu hình kết nối Google Analytics để xem lưu lượng truy cập trong trang quản trị.',
+            'fields' => [
+                [
+                    'key' => 'ga4_property_id',
+                    'label' => 'GA4 Property ID',
+                    'type' => 'text',
+                    'default' => '',
+                ],
+                [
+                    'key' => 'ga4_service_account_json',
+                    'label' => 'Service Account JSON (toàn bộ nội dung)',
+                    'type' => 'textarea',
+                    'default' => '',
+                ],
+            ],
+        ],
     ],
 ];

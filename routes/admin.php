@@ -31,6 +31,7 @@ use App\Presentation\Http\Controllers\Backend\Security\ShowTwoFactorSettingsCont
 use App\Presentation\Http\Controllers\Backend\Security\VerifyTwoFactorChallengeController;
 use App\Presentation\Http\Controllers\Backend\Seo\SeoController;
 use App\Presentation\Http\Controllers\Backend\Setting\SiteSettingController;
+use App\Presentation\Http\Controllers\Backend\Traffic\TrafficController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('admin')->name('admin.')->group(function () {
@@ -241,6 +242,10 @@ Route::prefix('admin')->name('admin.')->group(function () {
             Route::put('/settings', [SiteSettingController::class, 'update'])
                 ->middleware('permission:admin.settings.manage')
                 ->name('settings.update');
+
+            Route::get('/traffic', TrafficController::class)
+                ->middleware('permission:admin.traffic.view')
+                ->name('traffic.index');
         });
 
         Route::post('/logout', LogoutController::class)->name('logout');

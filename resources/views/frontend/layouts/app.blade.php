@@ -90,10 +90,6 @@
     <link rel="dns-prefetch" href="//fonts.gstatic.com">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    @if ($currentPage === 'home')
-        <link rel="dns-prefetch" href="//player.vimeo.com">
-        <link rel="preconnect" href="https://player.vimeo.com" crossorigin>
-    @endif
     <link rel="preload" href="{{ asset('frontend/embera/assets/dist/css/uikit.min.css') }}" as="style">
     <link rel="preload" href="{{ asset('frontend/embera/assets/style.css') }}" as="style">
     <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -205,7 +201,7 @@
         .page-shell .home__banner .home__banner__media { height: 100vh; min-height: 100vh; }
         .page-shell .home__banner { overflow: hidden; }
         .page-shell .home__banner .home__banner__media { background: #050d2f; }
-        .page-shell .home__banner .home__banner__media iframe {
+        .page-shell .home__banner .home__banner__media video {
             position: absolute;
             top: 44%;
             left: 50%;
@@ -223,10 +219,10 @@
             .page-shell .mobile-menu { padding-inline: 12px; }
         }
         @media (max-aspect-ratio: 16/9) {
-            .page-shell .home__banner .home__banner__media iframe { width: 177.78vh; height: 100vh; }
+            .page-shell .home__banner .home__banner__media video { width: 177.78vh; height: 100vh; }
         }
         @media (max-width: 1199px) {
-            .page-shell .home__banner .home__banner__media iframe { top: 47%; }
+            .page-shell .home__banner .home__banner__media video { top: 47%; }
         }
     </style>
     @stack('styles')
@@ -457,22 +453,6 @@
 <script nonce="{{ $cspNonce ?? '' }}" src="{{ asset('frontend/embera/assets/dist/js/uikit.min.js') }}"></script>
 <script nonce="{{ $cspNonce ?? '' }}">
     document.addEventListener('DOMContentLoaded', function () {
-        const lazyHeroVideo = () => {
-            const iframe = document.querySelector('.home__banner__media iframe[data-src]');
-            if (!iframe || iframe.getAttribute('src')) return;
-
-            iframe.setAttribute('src', iframe.getAttribute('data-src'));
-            iframe.removeAttribute('data-src');
-
-            ['pointerdown', 'keydown', 'touchstart', 'mousemove'].forEach((eventName) => {
-                window.removeEventListener(eventName, lazyHeroVideo, { passive: true });
-            });
-        };
-
-        ['pointerdown', 'keydown', 'touchstart', 'mousemove'].forEach((eventName) => {
-            window.addEventListener(eventName, lazyHeroVideo, { passive: true });
-        });
-
         const backToTopButton = document.querySelector('[data-back-to-top]');
         if (backToTopButton) {
             backToTopButton.addEventListener('click', function () {

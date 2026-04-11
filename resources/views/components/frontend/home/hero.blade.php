@@ -1,16 +1,9 @@
 <div class="uk-position-relative home__banner">
     <div class="uk-position-relative">
         <div class="home__banner__media uk-position-cover">
-            <iframe title="TVC"
-                    data-src="https://player.vimeo.com/video/1088951244?dnt=1&app_id=122963&background=1&muted=1&autoplay=1&loop=1&title=0&byline=0&portrait=0&showinfo=0&rel=0&controls=0&disablekb=1&playsinline=1&modestbranding=1&enablejsapi=1&iv_load_policy=3&cc_load_policy=0"
-                    width="640"
-                    height="360"
-                    frameborder="0"
-                    loading="lazy"
-                    allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
-                    referrerpolicy="strict-origin-when-cross-origin"
-                    allowfullscreen
-                    uk-video="autoplay: inview"></iframe>
+            <video autoplay muted loop playsinline preload="metadata" uk-video="autoplay: inview">
+                <source src="{{ asset('frontend/embera/assets/videos/vimeo-1088951244.mp4') }}" type="video/mp4">
+            </video>
         </div>
         <div class="home__banner__overlay uk-position-cover"></div>
     </div>
