@@ -92,7 +92,7 @@
     }
 </style>
 
-<script>
+<script nonce="{{ $cspNonce ?? '' }}">
     document.addEventListener('DOMContentLoaded', function () {
         if (typeof UIkit !== 'undefined') {
             UIkit.util.on('.uk-card', 'mouseenter', function (e) {

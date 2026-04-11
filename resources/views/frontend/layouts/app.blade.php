@@ -439,7 +439,7 @@
     </footer>
 
     <div class="floating-actions" aria-label="{{ __('frontend.footer.quick_contact') }}">
-        <button class="floating-actions__button" type="button" aria-label="{{ __('frontend.floating.back_to_top') }}" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">
+        <button class="floating-actions__button" type="button" aria-label="{{ __('frontend.floating.back_to_top') }}" data-back-to-top>
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 18V6M12 6L7 11M12 6L17 11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <a class="floating-actions__link floating-actions__link--facebook" href="{{ $facebookUrl }}" target="_blank" rel="noopener" aria-label="{{ __('frontend.floating.facebook') }}">
@@ -471,6 +471,13 @@
         ['pointerdown', 'keydown', 'touchstart', 'mousemove'].forEach((eventName) => {
             window.addEventListener(eventName, lazyHeroVideo, { passive: true });
         });
+
+        const backToTopButton = document.querySelector('[data-back-to-top]');
+        if (backToTopButton) {
+            backToTopButton.addEventListener('click', function () {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
 
         document.querySelectorAll('[data-mobile-toggle]').forEach(function (button) {
             button.addEventListener('click', function () {
