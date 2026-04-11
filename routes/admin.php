@@ -6,6 +6,7 @@ use App\Presentation\Http\Controllers\Backend\Auth\LogoutController;
 use App\Presentation\Http\Controllers\Backend\Auth\ShowLoginController;
 use App\Presentation\Http\Controllers\Backend\DashboardController;
 use App\Presentation\Http\Controllers\Backend\Faq\FaqController;
+use App\Presentation\Http\Controllers\Backend\Guide\GuideController;
 use App\Presentation\Http\Controllers\Backend\HomeWidget\HomeWidgetController;
 use App\Presentation\Http\Controllers\Backend\Management\CreateRoleController;
 use App\Presentation\Http\Controllers\Backend\Management\CreateUserController;
@@ -22,6 +23,7 @@ use App\Presentation\Http\Controllers\Backend\Management\UpdateUserController;
 use App\Presentation\Http\Controllers\Backend\Management\UserManagementController;
 use App\Presentation\Http\Controllers\Backend\News\NewsArticleController;
 use App\Presentation\Http\Controllers\Backend\News\NewsCategoryController;
+use App\Presentation\Http\Controllers\Backend\Product\ProductController;
 use App\Presentation\Http\Controllers\Backend\Security\DisableTwoFactorController;
 use App\Presentation\Http\Controllers\Backend\Security\EnableTwoFactorController;
 use App\Presentation\Http\Controllers\Backend\Security\ShowTwoFactorChallengeController;
@@ -120,6 +122,48 @@ Route::prefix('admin')->name('admin.')->group(function () {
                     Route::put('/faq/{faq}', 'update')->name('faq.update');
                     Route::delete('/faq/{faq}', 'destroy')->name('faq.destroy');
                 });
+
+            Route::controller(GuideController::class)
+                ->middleware('permission:admin.guides.view')
+                ->group(function () {
+                    Route::get('/guides', 'index')->name('guides.index');
+                });
+            Route::controller(GuideController::class)
+                ->middleware('permission:admin.guides.create')
+                ->group(function () {
+                    Route::get('/guides/create', 'create')->name('guides.create');
+                    Route::post('/guides', 'store')->name('guides.store');
+                });
+            Route::controller(GuideController::class)
+                ->middleware('permission:admin.guides.edit')
+                ->group(function () {
+                    Route::get('/guides/{guide}/edit', 'edit')->name('guides.edit');
+                    Route::put('/guides/{guide}', 'update')->name('guides.update');
+                });
+            Route::delete('/guides/{guide}', [GuideController::class, 'destroy'])
+                ->middleware('permission:admin.guides.delete')
+                ->name('guides.destroy');
+
+            Route::controller(ProductController::class)
+                ->middleware('permission:admin.products.view')
+                ->group(function () {
+                    Route::get('/products', 'index')->name('products.index');
+                });
+            Route::controller(ProductController::class)
+                ->middleware('permission:admin.products.create')
+                ->group(function () {
+                    Route::get('/products/create', 'create')->name('products.create');
+                    Route::post('/products', 'store')->name('products.store');
+                });
+            Route::controller(ProductController::class)
+                ->middleware('permission:admin.products.edit')
+                ->group(function () {
+                    Route::get('/products/{product}/edit', 'edit')->name('products.edit');
+                    Route::put('/products/{product}', 'update')->name('products.update');
+                });
+            Route::delete('/products/{product}', [ProductController::class, 'destroy'])
+                ->middleware('permission:admin.products.delete')
+                ->name('products.destroy');
 
             Route::controller(NewsArticleController::class)
                 ->middleware('permission:admin.news.view')

@@ -1,8 +1,57 @@
 @php
     $backendUser = auth()->user();
-    $menuItems = collect(config('menu_aside_backend', []))
-        ->filter(fn (array $item) => ! isset($item['permission']) || $backendUser?->hasPermission($item['permission']))
-        ->values();
+    $hasPermission = function (?string $permission) use ($backendUser): bool {
+        return ! $permission || $backendUser?->hasPermission($permission);
+    };
+
+    $filterMenuItems = function (array $items) use (&$filterMenuItems, $hasPermission): array {
+        return collect($items)
+            ->map(function (array $item) use (&$filterMenuItems, $hasPermission) {
+                if (! $hasPermission($item['permission'] ?? null)) {
+                    return null;
+                }
+
+                $children = $item['children'] ?? [];
+                if ($children) {
+                    $filteredChildren = $filterMenuItems($children);
+                    if (count($filteredChildren) === 0) {
+                        return null;
+                    }
+                    $item['children'] = $filteredChildren;
+                }
+
+                return $item;
+            })
+            ->filter()
+            ->values()
+            ->all();
+    };
+
+    $isMenuItemActive = function (array $item) use (&$isMenuItemActive): bool {
+        $patterns = (array) ($item['active_patterns'] ?? []);
+
+        if (! empty($item['route'])) {
+            $patterns[] = $item['route'];
+
+            if (str_ends_with($item['route'], '.index')) {
+                $patterns[] = str_replace('.index', '.*', $item['route']);
+            }
+        }
+
+        if ($patterns && request()->routeIs(...array_values(array_unique($patterns)))) {
+            return true;
+        }
+
+        foreach ($item['children'] ?? [] as $child) {
+            if ($isMenuItemActive($child)) {
+                return true;
+            }
+        }
+
+        return false;
+    };
+
+    $menuItems = $filterMenuItems(config('menu_aside_backend', []));
 
     $iconMap = [
         'home' => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-5 w-5"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5 12 3l9 7.5"/><path stroke-linecap="round" stroke-linejoin="round" d="M5.25 9.75V21h13.5V9.75"/></svg>',
@@ -68,16 +117,40 @@
                     <p class="mt-1 text-sm text-slate-500">{{ $backendUser?->username }}</p>
                 </div>
 
-                <nav class="space-y-1 px-4 py-4">
+                <nav class="space-y-2 px-4 py-4">
                     @foreach ($menuItems as $item)
                         @php
-                            $active = request()->routeIs($item['route']);
+                            $active = $isMenuItemActive($item);
                             $icon = $iconMap[$item['icon']] ?? $iconMap['home'];
                         @endphp
-                        <a href="{{ route($item['route']) }}" class="{{ $active ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }} flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition">
-                            <span class="shrink-0">{!! $icon !!}</span>
-                            <span>{{ $item['title'] }}</span>
-                        </a>
+                        @if (!empty($item['children']))
+                            <details class="group rounded-xl border {{ $active ? 'border-blue-200 bg-blue-50/60' : 'border-slate-200 bg-white' }}" @if($active) open @endif>
+                                <summary class="flex cursor-pointer list-none items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold {{ $active ? 'text-blue-700' : 'text-slate-700' }}">
+                                    <span class="shrink-0">{!! $icon !!}</span>
+                                    <span class="flex-1">{{ $item['title'] }}</span>
+                                    <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" class="h-4 w-4 transition group-open:rotate-180">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="m5 8 5 5 5-5"/>
+                                    </svg>
+                                </summary>
+                                <div class="space-y-1 px-2 pb-2">
+                                    @foreach ($item['children'] as $child)
+                                        @php
+                                            $childActive = $isMenuItemActive($child);
+                                            $childIcon = $iconMap[$child['icon'] ?? 'home'] ?? $iconMap['home'];
+                                        @endphp
+                                        <a href="{{ route($child['route']) }}" class="{{ $childActive ? 'bg-blue-100 text-blue-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }} flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition">
+                                            <span class="shrink-0">{!! $childIcon !!}</span>
+                                            <span>{{ $child['title'] }}</span>
+                                        </a>
+                                    @endforeach
+                                </div>
+                            </details>
+                        @else
+                            <a href="{{ route($item['route']) }}" class="{{ $active ? 'bg-blue-50 text-blue-700' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' }} flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition">
+                                <span class="shrink-0">{!! $icon !!}</span>
+                                <span>{{ $item['title'] }}</span>
+                            </a>
+                        @endif
                     @endforeach
                 </nav>
             </aside>

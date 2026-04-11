@@ -8,7 +8,7 @@
                 <div>
                     <div class="uk-card uk-card-default rounded-20 uk-overflow-hidden uk-position-relative">
                         <div class="uk-padding-small">
-                            <img src="{{ asset('frontend/embera/assets/images/Isolation_Mode.png') }}" alt="Product Icon" loading="lazy" decoding="async" width="52" height="52">
+                            <img src="{{ asset('frontend/embera/assets/images/Isolation_Mode.png') }}" alt="Product Icon" loading="lazy" decoding="async" width="32" height="32">
                         </div>
                         <div class="uk-cover-container">
                             <img src="{{ $station['image'] }}" alt="{{ $station['title'] }} {{ $station['subtitle'] }}" loading="lazy" decoding="async" width="960" height="960" uk-cover>

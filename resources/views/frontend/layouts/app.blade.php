@@ -186,12 +186,29 @@
         .page-shell .home__banner > .uk-position-relative,
         .page-shell .home__banner .home__banner__media { height: 100vh; min-height: 100vh; }
         .page-shell .home__banner { overflow: hidden; }
-        .page-shell .home__banner .home__banner__media iframe { width: 100%; height: 100%; }
+        .page-shell .home__banner .home__banner__media { background: #050d2f; }
+        .page-shell .home__banner .home__banner__media iframe {
+            position: absolute;
+            top: 44%;
+            left: 50%;
+            width: 100vw;
+            height: 56.25vw;
+            min-width: 177.78vh;
+            min-height: 100vh;
+            max-width: none;
+            transform: translate(-50%, -50%);
+        }
         @media (max-width: 1199px) {
             .page-shell .header__brand img { width: 150px; }
             .page-shell .header .uk-navbar-left { margin-right: 24px; }
             .page-shell .header .uk-navbar-center { padding-left: 28px; }
             .page-shell .mobile-menu { padding-inline: 12px; }
+        }
+        @media (max-aspect-ratio: 16/9) {
+            .page-shell .home__banner .home__banner__media iframe { width: 177.78vh; height: 100vh; }
+        }
+        @media (max-width: 1199px) {
+            .page-shell .home__banner .home__banner__media iframe { top: 47%; }
         }
     </style>
     @stack('styles')

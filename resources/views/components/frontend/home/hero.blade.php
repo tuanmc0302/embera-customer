@@ -9,7 +9,6 @@
                     allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
                     referrerpolicy="strict-origin-when-cross-origin"
                     allowfullscreen
-                    uk-cover
                     uk-video="autoplay: inview"></iframe>
         </div>
         <div class="home__banner__overlay uk-position-cover"></div>

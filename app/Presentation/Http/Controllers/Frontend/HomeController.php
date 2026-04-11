@@ -3,13 +3,18 @@
 namespace App\Presentation\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
+use App\UseCases\Guide\GetActiveGuideItems;
 use App\UseCases\HomeWidget\GetHomeWidgetsForLocale;
+use App\UseCases\Product\GetActiveProductItems;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\View\View;
 
 class HomeController extends Controller
 {
     public function __construct(
         private readonly GetHomeWidgetsForLocale $getHomeWidgetsForLocale,
+        private readonly GetActiveGuideItems $getActiveGuideItems,
+        private readonly GetActiveProductItems $getActiveProductItems,
     ) {
     }
 
@@ -31,6 +36,18 @@ class HomeController extends Controller
 
     private function rentalSteps(): array
     {
+        if (Schema::hasTable('guide_items')) {
+            $guideItems = $this->getActiveGuideItems->handle(app()->getLocale());
+
+            if ($guideItems->isNotEmpty()) {
+                return $guideItems->map(fn ($item) => [
+                    'image' => $item->image_path,
+                    'title' => $item->title,
+                    'description' => $item->description,
+                ])->all();
+            }
+        }
+
         $images = [
             asset('frontend/embera/assets/images/Mockup-Web/Mock2.jpg'),
             asset('frontend/embera/assets/images/Mockup-Web/Mock3.jpg'),
@@ -51,6 +68,25 @@ class HomeController extends Controller
 
     private function stationDesigns(): array
     {
+        $labels = trans('frontend.home.station_specs');
+
+        if (Schema::hasTable('product_items')) {
+            $productItems = $this->getActiveProductItems->handle(app()->getLocale());
+
+            if ($productItems->isNotEmpty()) {
+                return $productItems->map(fn ($item) => [
+                    'image' => $item->image_path,
+                    'title' => $item->title,
+                    'subtitle' => $item->subtitle,
+                    'specs' => [
+                        $labels['size'] => $item->size_spec,
+                        $labels['slots'] => $item->slots_spec,
+                        $labels['power'] => $item->power_spec,
+                    ],
+                ])->all();
+            }
+        }
+
         $images = [
             asset('frontend/embera/assets/images/8-PIN.png'),
             asset('frontend/embera/assets/images/16-PIN.png'),
