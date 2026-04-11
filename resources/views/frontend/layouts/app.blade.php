@@ -436,9 +436,9 @@
     </footer>
 
     <div class="floating-actions" aria-label="{{ __('frontend.footer.quick_contact') }}">
-        <button class="floating-actions__button" type="button" aria-label="{{ __('frontend.floating.back_to_top') }}" data-back-to-top>
+        <a class="floating-actions__button" href="#app" aria-label="{{ __('frontend.floating.back_to_top') }}">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 18V6M12 6L7 11M12 6L17 11" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </button>
+        </a>
         <a class="floating-actions__link floating-actions__link--facebook" href="{{ $facebookUrl }}" target="_blank" rel="noopener" aria-label="{{ __('frontend.floating.facebook') }}">
             <svg width="30" height="30" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true"><circle cx="250" cy="250" r="250" fill="#0866FF"/><path d="M289.608 411.545V268.864H337.489L344.661 213.262H289.608V177.768C289.608 161.671 294.075 150.698 317.162 150.698L346.6 150.686V100.95C341.51 100.289 324.046 98.7578 303.721 98.7578C261.278 98.7578 232.216 124.668 232.216 172.238V213.262H184.208V268.864H232.216V411.545H289.608Z" fill="#FFFFFF"/></svg>
         </a>
@@ -453,13 +453,6 @@
 <script nonce="{{ $cspNonce ?? '' }}" src="{{ asset('frontend/embera/assets/dist/js/uikit.min.js') }}"></script>
 <script nonce="{{ $cspNonce ?? '' }}">
     document.addEventListener('DOMContentLoaded', function () {
-        const backToTopButton = document.querySelector('[data-back-to-top]');
-        if (backToTopButton) {
-            backToTopButton.addEventListener('click', function () {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            });
-        }
-
         document.querySelectorAll('[data-mobile-toggle]').forEach(function (button) {
             button.addEventListener('click', function () {
                 const targetId = button.getAttribute('data-mobile-toggle');
