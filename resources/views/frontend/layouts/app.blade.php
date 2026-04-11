@@ -446,9 +446,25 @@
         </a>
     </div>
 </div>
-<script src="{{ asset('frontend/embera/assets/dist/js/uikit.min.js') }}"></script>
-<script>
+<script nonce="{{ $cspNonce ?? '' }}" src="{{ asset('frontend/embera/assets/dist/js/uikit.min.js') }}"></script>
+<script nonce="{{ $cspNonce ?? '' }}">
     document.addEventListener('DOMContentLoaded', function () {
+        const lazyHeroVideo = () => {
+            const iframe = document.querySelector('.home__banner__media iframe[data-src]');
+            if (!iframe || iframe.getAttribute('src')) return;
+
+            iframe.setAttribute('src', iframe.getAttribute('data-src'));
+            iframe.removeAttribute('data-src');
+
+            ['pointerdown', 'keydown', 'touchstart', 'mousemove'].forEach((eventName) => {
+                window.removeEventListener(eventName, lazyHeroVideo, { passive: true });
+            });
+        };
+
+        ['pointerdown', 'keydown', 'touchstart', 'mousemove'].forEach((eventName) => {
+            window.addEventListener(eventName, lazyHeroVideo, { passive: true });
+        });
+
         document.querySelectorAll('[data-mobile-toggle]').forEach(function (button) {
             button.addEventListener('click', function () {
                 const targetId = button.getAttribute('data-mobile-toggle');

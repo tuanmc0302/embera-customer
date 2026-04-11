@@ -219,7 +219,7 @@
     @endpush
 
     @push('scripts')
-        <script>
+        <script nonce="{{ $cspNonce ?? '' }}">
             document.addEventListener('DOMContentLoaded', function () {
                 var content = document.querySelector('.news-detail__content');
                 var tocWrapper = document.getElementById('news-toc');
