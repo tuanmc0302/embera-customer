@@ -9,8 +9,45 @@
         <div class="uk-container">
             <div class="uk-flex-center" uk-grid>
                 <div class="uk-width-auto">
-                    <div class="partner-page__content width-842">
-                        {!! nl2br(e($intro)) !!}
+                    <div class="partner__form width-842">
+                        <form class="uk-form-stacked">
+                            <div class="wpforms-head-container">
+                                <div class="wpforms-title text-000 fz-32 raleway-700">{{ $formTitle }}</div>
+                            </div>
+
+                            <div class="uk-grid-small" uk-grid>
+                                <div class="uk-width-1-2@m">
+                                    <div class="wpforms-field">
+                                        <label class="wpforms-field-label" for="partner-name">{{ __('frontend.home.contact.name') }}</label>
+                                        <input id="partner-name" class="uk-input" type="text" autocomplete="name">
+                                    </div>
+                                </div>
+                                <div class="uk-width-1-2@m">
+                                    <div class="wpforms-field">
+                                        <label class="wpforms-field-label" for="partner-phone">{{ __('frontend.home.contact.phone') }}</label>
+                                        <input id="partner-phone" class="uk-input" type="tel" autocomplete="tel">
+                                    </div>
+                                </div>
+                                <div class="uk-width-1-2@m">
+                                    <div class="wpforms-field">
+                                        <label class="wpforms-field-label" for="partner-email">{{ __('frontend.home.contact.email') }}</label>
+                                        <input id="partner-email" class="uk-input" type="email" autocomplete="email">
+                                    </div>
+                                </div>
+                                <div class="uk-width-1-2@m">
+                                    <div class="wpforms-field">
+                                        <label class="wpforms-field-label" for="partner-need">{{ __('frontend.home.contact.need') }}</label>
+                                        <input id="partner-need" class="uk-input" type="text">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="wpforms-submit-container uk-margin-top">
+                                <button type="button" class="wpforms-submit">
+                                    {{ __('frontend.home.contact.submit') }}
+                                </button>
+                            </div>
+                        </form>
                     </div>
                 </div>
             </div>
@@ -64,56 +101,49 @@
 
     @push('styles')
         <style>
-            .partner-page__content {
-                max-width: 842px;
-                color: #474747;
-                font-size: 16px;
-                line-height: 1.8;
+            .partner__form {
+                margin: 0 !important;
             }
 
-            .partner-page__content p {
-                margin: 0;
+            .partner__form .wpforms-head-container {
+                padding-bottom: 19px !important;
             }
 
-            .partner-page__content p + p {
-                margin-top: 1rem;
+            .partner__form .wpforms-title {
+                line-height: 1.2 !important;
+                text-align: center;
+                margin: 0 !important;
             }
 
-            .partner__item__box {
-                padding: 22px;
+            .partner__form .wpforms-field-label {
+                margin-bottom: 13px !important;
+                font-size: 14px !important;
+                color: #434343 !important;
             }
 
-            .partner__item:nth-child(3n + 1) .partner__item__box {
-                background-color: #f3c149 !important;
+            .partner__form .wpforms-field input {
+                height: 55px !important;
+                border-radius: 6px !important;
             }
 
-            .partner__item:nth-child(3n + 2) .partner__item__box {
-                background: linear-gradient(180deg, #2a5eab 17.86%, #172c55 96.71%);
+            .partner__form .wpforms-submit-container {
+                text-align: center !important;
             }
 
-            .partner__item:nth-child(3n) .partner__item__box {
-                background: linear-gradient(90deg, #2a5eab -1.54%, #68ccea 98.46%);
-            }
-
-            .partner__item:nth-child(3n + 1) .partner__item__title,
-            .partner__item:nth-child(3n + 1) .partner__item__desc {
-                color: #172c55 !important;
-            }
-
-            .partner__item__title {
-                margin: 0 0 12px;
+            .partner__form .wpforms-submit {
+                border-radius: 8px !important;
+                background-color: #f0d53a !important;
+                color: #000 !important;
+                height: 55px !important;
+                width: 304px !important;
+                border: 0;
+                font-weight: 700;
             }
 
             .partner-page__proposal {
                 display: inline-flex;
                 align-items: center;
                 gap: 10px;
-            }
-
-            @media (max-width: 959px) {
-                .partner__item__title {
-                    font-size: 30px !important;
-                }
             }
         </style>
     @endpush

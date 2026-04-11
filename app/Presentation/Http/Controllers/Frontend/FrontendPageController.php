@@ -97,13 +97,14 @@ class FrontendPageController extends Controller
         return view('frontend.pages.partner', [
             'hero' => [
                 'title' => $this->pageTitle('partner', __('frontend.pages.partner.hero.title')),
-                'image' => asset('frontend/embera/assets/images/Group_23.webp'),
+                'image' => asset('frontend/embera/assets/images/Banner-Web-background.png'),
             ],
-            'intro' => __('frontend.pages.partner.intro'),
             'benefitsTitle' => __('frontend.pages.partner.benefits_title'),
             'benefits' => trans('frontend.pages.partner.benefits'),
             'openLetterImage' => asset('frontend/embera/assets/images/photo.jpg'),
             'proposalText' => app()->getLocale() === 'en' ? 'Proposal for cooperation' : 'Đề xuất hợp tác',
+            'formTitle' => app()->getLocale() === 'en' ? 'Contact Embera for cooperation' : 'Liên hệ hợp tác với Embera',
+            'proposalText' => app()->getLocale() === 'en' ? 'Propose cooperation' : 'Đề xuất hợp tác',
             'proposalUrl' => asset('documents/cooperation/de-xuat-hop-tac.pdf'),
         ]);
     }

@@ -29,8 +29,14 @@
     $viewOgImage = trim(\Illuminate\Support\Facades\View::yieldContent('og_image'));
     $viewCanonical = trim(\Illuminate\Support\Facades\View::yieldContent('canonical_url'));
     $viewRobots = trim(\Illuminate\Support\Facades\View::yieldContent('robots'));
+    $fallbackSeoDescription = trim((string) __('frontend.footer.brand_description'));
+    if ($fallbackSeoDescription === '' || $fallbackSeoDescription === 'frontend.footer.brand_description') {
+        $fallbackSeoDescription = $isEnglish
+            ? 'Embera provides power bank rental solutions and a convenient charging station network for users and businesses.'
+            : 'Embera cung cấp giải pháp pin sạc dự phòng và mạng lưới trạm sạc tiện lợi cho người dùng và doanh nghiệp.';
+    }
     $seoTitle = $viewMetaTitle ?: ($seo?->meta_title ?: ($viewTitle ?: __('frontend.meta.default')));
-    $seoDescription = $viewMetaDescription ?: $seo?->meta_description;
+    $seoDescription = $viewMetaDescription ?: ($seo?->meta_description ?: $fallbackSeoDescription);
     $seoKeywords = $viewMetaKeywords ?: $seo?->meta_keywords;
     $seoOgTitle = $viewOgTitle ?: ($seo?->og_title ?: $seoTitle);
     $seoOgDescription = $viewOgDescription ?: ($seo?->og_description ?: $seoDescription);
@@ -55,9 +61,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $seoTitle }}</title>
-    @if ($seoDescription)
-        <meta name="description" content="{{ $seoDescription }}">
-    @endif
+    <meta name="description" content="{{ $seoDescription }}">
     @if ($seoKeywords)
         <meta name="keywords" content="{{ $seoKeywords }}">
     @endif
@@ -72,6 +76,12 @@
         <meta property="og:image" content="{{ $seoOgImage }}">
     @endif
     <meta property="og:url" content="{{ $seoCanonical }}">
+    <meta name="twitter:card" content="{{ $seoOgImage ? 'summary_large_image' : 'summary' }}">
+    <meta name="twitter:title" content="{{ $seoOgTitle }}">
+    <meta name="twitter:description" content="{{ $seoOgDescription }}">
+    @if ($seoOgImage)
+        <meta name="twitter:image" content="{{ $seoOgImage }}">
+    @endif
     @if ($siteFavicon)
         <link rel="icon" href="{{ $siteFavicon }}">
     @endif
