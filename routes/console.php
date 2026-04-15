@@ -3,6 +3,7 @@
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\DB;
+use App\UseCases\Map\GetActiveShopsGroupedByArea;
 
 Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
@@ -120,3 +121,43 @@ Artisan::command('shops:import-json {path}', function (string $path) {
 
     return self::SUCCESS;
 })->purpose('Import danh sách điểm bán từ JSON vào bảng wp_shops');
+
+Artisan::command('shops:write-location-config', function (GetActiveShopsGroupedByArea $getActiveShopsGroupedByArea) {
+    $areas = $getActiveShopsGroupedByArea->handle();
+    $cities = [];
+    $districts = [];
+
+    foreach ($areas as $area) {
+        $city = trim((string) ($area['province'] ?? ''));
+
+        if ($city === '') {
+            continue;
+        }
+
+        $cities[] = $city;
+        $districts[$city] = [];
+
+        foreach ($area['districts'] ?? [] as $district) {
+            $districtName = trim((string) ($district['district'] ?? ''));
+
+            if ($districtName !== '') {
+                $districts[$city][] = $districtName;
+            }
+        }
+
+        $districts[$city] = array_values(array_unique($districts[$city]));
+    }
+
+    $payload = [
+        'generated_at' => now()->toDateTimeString(),
+        'cities' => array_values(array_unique($cities)),
+        'districts' => $districts,
+    ];
+
+    $content = "<?php\n\nreturn ".var_export($payload, true).";\n";
+    file_put_contents(config_path('embera_shop_locations.php'), $content);
+
+    $this->info('Wrote '.count($payload['cities']).' cities to config/embera_shop_locations.php.');
+
+    return self::SUCCESS;
+})->purpose('Write unique active shop city and district config from wp_shops');

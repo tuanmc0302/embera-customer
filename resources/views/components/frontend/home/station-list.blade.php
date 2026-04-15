@@ -10,8 +10,7 @@
             'title' => 'Machine location list',
             'counter' => ':count locations',
             'empty' => 'No active machine locations yet.',
-            'empty_filter' => 'No machine location matches the selected filters.',
-            'province' => 'Province/city',
+            'empty_filter' => 'No machine location matches the selected district.',
             'district' => 'District',
             'address' => 'Address',
             'deposit' => 'Deposit',
@@ -23,13 +22,13 @@
             'map_hint' => 'Select a machine location to view its position.',
             'directions' => 'Directions',
             'iframe_title' => 'Embera machine location map',
+            'currency' => 'VND',
         ]
         : [
             'title' => 'Danh sách điểm máy',
             'counter' => ':count điểm máy',
             'empty' => 'Chưa có điểm máy đang hoạt động.',
-            'empty_filter' => 'Không có điểm máy phù hợp với bộ lọc.',
-            'province' => 'Tỉnh/thành phố',
+            'empty_filter' => 'Không có điểm máy phù hợp với quận/huyện đã chọn.',
             'district' => 'Quận/huyện',
             'address' => 'Địa chỉ',
             'deposit' => 'Đặt cọc',
@@ -41,7 +40,9 @@
             'map_hint' => 'Chọn một điểm máy để xem vị trí.',
             'directions' => 'Chỉ đường',
             'iframe_title' => 'Bản đồ điểm máy Embera',
+            'currency' => 'VNĐ',
         ];
+
     $shops = collect($areas)
         ->flatMap(fn ($province) => collect($province['districts'] ?? [])
             ->flatMap(fn ($district) => collect($district['shops'] ?? [])
@@ -52,7 +53,7 @@
         ->values();
     $totalStations = $shops->count();
     $firstShop = $shops->first();
-    $defaultQuery = $firstShop['name'] ?? 'Việt Nam';
+    $defaultQuery = $firstShop['name'] ?? 'Vietnam';
     $defaultMapUrl = isset($firstShop['lat'], $firstShop['lng'])
         ? 'https://maps.google.com/maps?q='.$firstShop['lat'].','.$firstShop['lng'].'&z=17&output=embed'
         : 'https://maps.google.com/maps?q='.rawurlencode($defaultQuery).'&z=6&output=embed';
@@ -80,9 +81,6 @@
             <div class="home-machine-list__layout">
                 <div class="home-machine-list__list-column">
                     <div class="home-machine-list__filters">
-                        <select id="homeStationProvinceFilter" class="home-machine-list__select">
-                            <option value="">{{ $labels['province'] }}</option>
-                        </select>
                         <select id="homeStationDistrictFilter" class="home-machine-list__select">
                             <option value="">{{ $labels['district'] }}</option>
                         </select>
@@ -94,41 +92,62 @@
 
                     <div class="home-machine-list__scroll">
                         <div class="home-machine-list__cards">
-                            @foreach ($shops as $shop)
-                                @php
-                                    $query = $shop['name'] ?? '';
-                                    $mapUrl = isset($shop['lat'], $shop['lng'])
-                                        ? 'https://maps.google.com/maps?q='.$shop['lat'].','.$shop['lng'].'&z=17&output=embed'
-                                        : 'https://maps.google.com/maps?q='.rawurlencode($query).'&z=16&output=embed';
-                                    $directionUrl = isset($shop['lat'], $shop['lng'])
-                                        ? 'https://www.google.com/maps/dir/?api=1&destination='.rawurlencode($shop['lat'].','.$shop['lng'])
-                                        : 'https://www.google.com/maps/dir/?api=1&destination='.rawurlencode($query);
-                                    $deposit = is_numeric($shop['deposit'] ?? null) ? number_format((float) $shop['deposit'], 0, '.', ',') : '0';
-                                    $isActive = (bool) ($shop['is_active'] ?? true);
-                                @endphp
-                                <button
-                                    type="button"
-                                    class="home-machine-list__card-trigger"
-                                    data-map-url="{{ $mapUrl }}"
-                                    data-direction-url="{{ $directionUrl }}"
-                                    data-shop-name="{{ $shop['name'] }}"
-                                    data-shop-address="{{ $shop['address'] }}"
-                                    data-province="{{ $shop['province'] }}"
-                                    data-district="{{ $shop['district'] }}"
-                                >
-                                    <article class="home-machine-list__card">
-                                        <h3 class="home-machine-list__card-title">{{ $shop['name'] }}</h3>
-                                        <p class="home-machine-list__card-line"><strong>{{ $labels['address'] }}:</strong> {{ $shop['address'] }}</p>
-                                        <p class="home-machine-list__card-line"><strong>{{ $labels['deposit'] }}:</strong> {{ $deposit }} VNĐ</p>
-                                        <p class="home-machine-list__card-line"><strong>{{ $labels['rental_fee'] }}:</strong> 10,000 VNĐ</p>
-                                        <p class="home-machine-list__card-line">
-                                            <strong>{{ $labels['status'] }}:</strong>
-                                            <span class="{{ $isActive ? 'home-machine-list__status-active' : 'home-machine-list__status-inactive' }}">
-                                                {{ $isActive ? $labels['active'] : $labels['inactive'] }}
-                                            </span>
-                                        </p>
-                                    </article>
-                                </button>
+                            @foreach ($areas as $province)
+                                <section class="home-machine-list__province-group" data-home-province-group>
+                                    <div class="home-machine-list__province-head">
+                                        <h3>{{ $province['province'] }}</h3>
+                                        <span>{{ str_replace(':count', number_format((int) ($province['total'] ?? 0)), $labels['counter']) }}</span>
+                                    </div>
+
+                                    @foreach ($province['districts'] ?? [] as $district)
+                                        <div class="home-machine-list__district-group" data-home-district-group>
+                                            <h4 class="home-machine-list__district-title">{{ $district['district'] }}</h4>
+
+                                            <div class="home-machine-list__district-cards">
+                                                @foreach ($district['shops'] ?? [] as $shop)
+                                                    @php
+                                                        $shop = array_merge($shop, [
+                                                            'province' => (string) ($province['province'] ?? ''),
+                                                            'district' => (string) ($district['district'] ?? ''),
+                                                        ]);
+                                                        $query = $shop['name'] ?? '';
+                                                        $mapUrl = isset($shop['lat'], $shop['lng'])
+                                                            ? 'https://maps.google.com/maps?q='.$shop['lat'].','.$shop['lng'].'&z=17&output=embed'
+                                                            : 'https://maps.google.com/maps?q='.rawurlencode($query).'&z=16&output=embed';
+                                                        $directionUrl = isset($shop['lat'], $shop['lng'])
+                                                            ? 'https://www.google.com/maps/dir/?api=1&destination='.rawurlencode($shop['lat'].','.$shop['lng'])
+                                                            : 'https://www.google.com/maps/dir/?api=1&destination='.rawurlencode($query);
+                                                        $deposit = is_numeric($shop['deposit'] ?? null) ? number_format((float) $shop['deposit'], 0, '.', ',') : '0';
+                                                        $isActive = (bool) ($shop['is_active'] ?? true);
+                                                    @endphp
+                                                    <button
+                                                        type="button"
+                                                        class="home-machine-list__card-trigger"
+                                                        data-map-url="{{ $mapUrl }}"
+                                                        data-direction-url="{{ $directionUrl }}"
+                                                        data-shop-name="{{ $shop['name'] }}"
+                                                        data-shop-address="{{ $shop['address'] }}"
+                                                        data-province="{{ $shop['province'] }}"
+                                                        data-district="{{ $shop['district'] }}"
+                                                    >
+                                                        <article class="home-machine-list__card">
+                                                            <h3 class="home-machine-list__card-title">{{ $shop['name'] }}</h3>
+                                                            <p class="home-machine-list__card-line"><strong>{{ $labels['address'] }}:</strong> {{ $shop['address'] }}</p>
+                                                            <p class="home-machine-list__card-line"><strong>{{ $labels['deposit'] }}:</strong> {{ $deposit }} {{ $labels['currency'] }}</p>
+                                                            <p class="home-machine-list__card-line"><strong>{{ $labels['rental_fee'] }}:</strong> 10,000 {{ $labels['currency'] }}</p>
+                                                            <p class="home-machine-list__card-line">
+                                                                <strong>{{ $labels['status'] }}:</strong>
+                                                                <span class="{{ $isActive ? 'home-machine-list__status-active' : 'home-machine-list__status-inactive' }}">
+                                                                    {{ $isActive ? $labels['active'] : $labels['inactive'] }}
+                                                                </span>
+                                                            </p>
+                                                        </article>
+                                                    </button>
+                                                @endforeach
+                                            </div>
+                                        </div>
+                                    @endforeach
+                                </section>
                             @endforeach
                         </div>
                     </div>
@@ -181,7 +200,7 @@
         .home-machine-list__empty { padding: 20px; border: 1px solid #d7dce5; border-radius: 16px; color: #475569; font-size: 16px; }
         .home-machine-list__layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
         .home-machine-list__list-column { min-width: 0; margin-top: 8px; }
-        .home-machine-list__filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-bottom: 14px; }
+        .home-machine-list__filters { display: grid; grid-template-columns: 1fr; gap: 12px; margin-bottom: 14px; }
         .home-machine-list__select { width: 100%; height: 48px; border: 1px solid #d7dce5; border-radius: 12px; background: #fff; color: #172c55; font-size: 15px; font-weight: 600; padding: 0 12px; }
         .home-machine-list__filters .select2-container { width: 100% !important; }
         .home-machine-list__filters .select2-container--default .select2-selection--single { height: 48px; border: 1px solid #d7dce5; border-radius: 12px; padding: 0 12px; }
@@ -190,7 +209,14 @@
         .home-machine-list__filters .select2-container--default .select2-selection--single .select2-selection__clear { position: absolute; right: 30px; top: 50%; transform: translateY(-50%); margin: 0; width: 18px; height: 18px; border-radius: 999px; background: #eef4ff; color: #1d4588; font-size: 14px; font-weight: 700; line-height: 18px; text-align: center; }
         .home-machine-list__empty--filter { margin-bottom: 12px; }
         .home-machine-list__scroll { max-height: 660px; overflow: auto; padding-right: 8px; }
-        .home-machine-list__cards { display: grid; gap: 12px; padding-top: 10px }
+        .home-machine-list__cards { display: grid; gap: 18px; padding-top: 10px; }
+        .home-machine-list__province-group { display: grid; gap: 12px; }
+        .home-machine-list__province-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 16px; background: #172c55; color: #fff; }
+        .home-machine-list__province-head h3 { margin: 0; color: inherit; font-size: 20px; font-weight: 800; line-height: 1.3; }
+        .home-machine-list__province-head span { color: rgba(255, 255, 255, .78); font-size: 13px; font-weight: 700; white-space: nowrap; }
+        .home-machine-list__district-group { display: grid; gap: 10px; }
+        .home-machine-list__district-title { margin: 0; padding: 0 4px; color: #1d4588; font-size: 16px; font-weight: 800; line-height: 1.4; }
+        .home-machine-list__district-cards { display: grid; gap: 12px; }
         .home-machine-list__card-trigger { display: block; width: 100%; padding: 0; border: 0; background: transparent; text-align: left; cursor: pointer; }
         .home-machine-list__card { padding: 16px; border: 1px solid #d7dce5; border-radius: 16px; background: #fff; box-shadow: 0 6px 18px rgba(23, 44, 85, 0.05); transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
         .home-machine-list__card-trigger:hover .home-machine-list__card,
@@ -211,7 +237,6 @@
 
         @media (max-width: 959px) {
             .home-machine-list__layout { grid-template-columns: 1fr; }
-            .home-machine-list__filters { grid-template-columns: 1fr; }
             .home-machine-list__map { position: static; order: -1; }
             .home-machine-list__scroll { max-height: 560px; padding-right: 0; }
             .home-machine-list__map-frame-wrap { height: 380px; }
@@ -228,13 +253,14 @@
             const mapTitle = document.getElementById('homeStationMapTitle');
             const mapAddress = document.getElementById('homeStationMapAddress');
             const mapDirections = document.getElementById('homeStationMapDirections');
-            const provinceFilter = document.getElementById('homeStationProvinceFilter');
             const districtFilter = document.getElementById('homeStationDistrictFilter');
             const filterEmpty = document.getElementById('homeStationListEmptyFilter');
             const counterEl = document.getElementById('homeStationListCounter');
             const triggers = document.querySelectorAll('.home-machine-list__card-trigger');
+            const provinceGroups = document.querySelectorAll('[data-home-province-group]');
+            const districtGroups = document.querySelectorAll('[data-home-district-group]');
 
-            if (!mapFrame || triggers.length === 0) {
+            if (!mapFrame || triggers.length === 0 || !districtFilter) {
                 return;
             }
 
@@ -244,48 +270,32 @@
                 .replace(/\s+/g, '')
                 .toLowerCase();
 
-            const geoProvinceUrl = @json(asset('frontend/embera/assets/geojson/vnm_adm1.json'));
-            const geoDistrictUrl = @json(asset('frontend/embera/assets/geojson/vnm_adm2.json'));
-            const provinceToDistricts = new Map();
+            const setDistrictOptions = () => {
+                const districts = Array.from(new Set(Array.from(triggers)
+                    .map((trigger) => trigger.getAttribute('data-district') || '')
+                    .filter(Boolean)))
+                    .sort((a, b) => a.localeCompare(b));
 
-            const setOptions = (selectEl, placeholder, items) => {
-                if (!selectEl) {
-                    return;
-                }
+                districtFilter.innerHTML = `<option value="">${@json($labels['district'])}</option>`;
 
-                const currentValue = selectEl.value || '';
-                selectEl.innerHTML = `<option value="">${placeholder}</option>`;
-
-                items.forEach((item) => {
+                districts.forEach((district) => {
                     const option = document.createElement('option');
-                    option.value = item;
-                    option.textContent = item;
-                    selectEl.appendChild(option);
+                    option.value = district;
+                    option.textContent = district;
+                    districtFilter.appendChild(option);
                 });
-
-                if (currentValue && items.includes(currentValue)) {
-                    selectEl.value = currentValue;
-                }
             };
 
             const initSelect2 = () => {
-                if (!window.jQuery || !provinceFilter || !districtFilter) {
+                if (!window.jQuery) {
                     return;
                 }
 
                 const $ = window.jQuery;
 
-                [provinceFilter, districtFilter].forEach((selectEl) => {
-                    if ($(selectEl).hasClass('select2-hidden-accessible')) {
-                        $(selectEl).select2('destroy');
-                    }
-                });
-
-                $(provinceFilter).select2({
-                    width: '100%',
-                    placeholder: @json($labels['province']),
-                    allowClear: true,
-                });
+                if ($(districtFilter).hasClass('select2-hidden-accessible')) {
+                    $(districtFilter).select2('destroy');
+                }
 
                 $(districtFilter).select2({
                     width: '100%',
@@ -293,107 +303,32 @@
                     allowClear: true,
                 });
 
-                $(provinceFilter).off('change.homeStation').on('change.homeStation', async () => {
-                    await refillDistrictFilter(provinceFilter.value || '');
-                    applyFilter();
-                });
                 $(districtFilter).off('change.homeStation').on('change.homeStation', applyFilter);
             };
 
-            const refillDistrictFilter = async (provinceName) => {
-                const districts = provinceName
-                    ? Array.from(provinceToDistricts.get(provinceName) || [])
-                    : Array.from(new Set(Array.from(provinceToDistricts.values()).flatMap((setValue) => Array.from(setValue))));
-
-                districts.sort((a, b) => a.localeCompare(b));
-                setOptions(districtFilter, @json($labels['district']), districts);
-                initSelect2();
-            };
-
-            const loadGeoOptions = async () => {
-                try {
-                    const [provinceRes, districtRes] = await Promise.all([
-                        fetch(geoProvinceUrl, { credentials: 'same-origin' }),
-                        fetch(geoDistrictUrl, { credentials: 'same-origin' }),
-                    ]);
-
-                    if (!provinceRes.ok || !districtRes.ok) {
-                        throw new Error('GeoJSON load failed');
-                    }
-
-                    const provinceGeo = await provinceRes.json();
-                    const districtGeo = await districtRes.json();
-                    const provinces = new Set();
-
-                    (provinceGeo.features || []).forEach((feature) => {
-                        const name = String(feature?.properties?.NAME_1 || '').trim();
-                        if (name) {
-                            provinces.add(name);
-                            if (!provinceToDistricts.has(name)) {
-                                provinceToDistricts.set(name, new Set());
-                            }
-                        }
-                    });
-
-                    (districtGeo.features || []).forEach((feature) => {
-                        const province = String(feature?.properties?.NAME_1 || '').trim();
-                        const district = String(feature?.properties?.NAME_2 || '').trim();
-                        if (!province || !district) {
-                            return;
-                        }
-                        if (!provinceToDistricts.has(province)) {
-                            provinceToDistricts.set(province, new Set());
-                        }
-                        provinceToDistricts.get(province).add(district);
-                    });
-
-                    const provinceItems = Array.from(provinces).sort((a, b) => a.localeCompare(b));
-                    setOptions(provinceFilter, @json($labels['province']), provinceItems);
-                    await refillDistrictFilter('');
-                } catch (error) {
-                    const fallbackProvince = new Set();
-                    const fallbackDistrict = new Set();
-
-                    triggers.forEach((trigger) => {
-                        const province = (trigger.getAttribute('data-province') || '').trim();
-                        const district = (trigger.getAttribute('data-district') || '').trim();
-
-                        if (province) {
-                            fallbackProvince.add(province);
-                            if (!provinceToDistricts.has(province)) {
-                                provinceToDistricts.set(province, new Set());
-                            }
-                        }
-                        if (province && district) {
-                            provinceToDistricts.get(province).add(district);
-                        }
-                        if (district) {
-                            fallbackDistrict.add(district);
-                        }
-                    });
-
-                    setOptions(provinceFilter, @json($labels['province']), Array.from(fallbackProvince).sort((a, b) => a.localeCompare(b)));
-                    setOptions(districtFilter, @json($labels['district']), Array.from(fallbackDistrict).sort((a, b) => a.localeCompare(b)));
-                }
-
-                initSelect2();
-            };
-
             const applyFilter = () => {
-                const province = normalizeAreaText(provinceFilter?.value || '');
-                const district = normalizeAreaText(districtFilter?.value || '');
+                const district = normalizeAreaText(districtFilter.value || '');
                 let visibleCount = 0;
 
                 triggers.forEach((trigger) => {
-                    const triggerProvince = normalizeAreaText(trigger.getAttribute('data-province') || '');
                     const triggerDistrict = normalizeAreaText(trigger.getAttribute('data-district') || '');
-                    const visible = (!province || triggerProvince === province) && (!district || triggerDistrict === district);
+                    const visible = !district || triggerDistrict === district;
 
                     trigger.classList.toggle('home-machine-list__is-hidden', !visible);
 
                     if (visible) {
                         visibleCount += 1;
                     }
+                });
+
+                districtGroups.forEach((group) => {
+                    const hasVisibleCard = group.querySelector('.home-machine-list__card-trigger:not(.home-machine-list__is-hidden)');
+                    group.classList.toggle('home-machine-list__is-hidden', !hasVisibleCard);
+                });
+
+                provinceGroups.forEach((group) => {
+                    const hasVisibleDistrict = group.querySelector('[data-home-district-group]:not(.home-machine-list__is-hidden)');
+                    group.classList.toggle('home-machine-list__is-hidden', !hasVisibleDistrict);
                 });
 
                 if (filterEmpty) {
@@ -437,7 +372,9 @@
                 }
             });
 
-            loadGeoOptions().then(applyFilter);
+            setDistrictOptions();
+            initSelect2();
+            applyFilter();
         });
     </script>
 @endpush
