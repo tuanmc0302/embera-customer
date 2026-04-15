@@ -28,9 +28,6 @@
                         <h3 style="margin-top: 12px; font-size: 18px; text-transform: uppercase; font-weight: 700; line-height: 1.55; color: #1d4588;">
                             <a href="{{ $articleUrl }}" style="color: inherit; text-decoration: none;">{{ $article->title }}</a>
                         </h3>
-                        @if ($article->excerpt)
-                            <p class="uk-margin-small-top text-414141 lh-160">{{ $article->excerpt }}</p>
-                        @endif
                     </div>
                 @empty
                     <div class="uk-width-1-1">
