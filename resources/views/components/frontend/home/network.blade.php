@@ -68,7 +68,8 @@
             noAddress: @json(__('frontend.home.network.popup_no_address')),
             address: @json(__('frontend.home.network.popup_address')),
             hours: @json(__('frontend.home.network.popup_hours')),
-            phone: @json(__('frontend.home.network.popup_phone'))
+            phone: @json(__('frontend.home.network.popup_phone')),
+            direction: @json(app()->getLocale() === 'en' ? 'Directions' : 'Chỉ đường')
         };
 
         const mapEl = document.getElementById('map');
@@ -111,6 +112,11 @@
             districtLayers = [];
         }
 
+        function buildDirectionsUrl(lat, lng) {
+            const destination = `${lat},${lng}`;
+            return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination)}&travelmode=driving`;
+        }
+
         function displayShops(list, fitBounds = false) {
             clearMarkers();
             const bounds = [];
@@ -123,9 +129,10 @@
                         <h4 style="margin: 0 0 8px; font-size: 18px; font-weight: 600; color: #172C55; border-bottom: 1px solid #FCC04C; padding-bottom: 4px;">${profile.shop_name || translations.noName}</h4>
                         <ul style="padding: 0; margin: 0; list-style: none; font-size: 13px; line-height: 1.5;">
                             <li><strong style="color: #172C55;">${translations.address}:</strong> ${profile.address || translations.noAddress}</li>
-                            <li><strong style="color: #172C55;">${translations.hours}:</strong> ${profile.business_hours || ''}</li>
-                            <li><strong style="color: #172C55;">${translations.phone}:</strong> ${profile.shop_tel || ''}</li>
                         </ul>
+                        <div style="display:flex; justify-content:center; margin-top: 10px;">
+                            <a href="${buildDirectionsUrl(coords.lat, coords.lng)}" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; justify-content: center; padding: 9px 16px; border-radius: 8px; background: #F0D53A; color: #172C55; font-size: 13px; font-weight: 700; text-decoration: none;">${translations.direction}</a>
+                        </div>
                     </div>
                 `;
                 const icon = L.icon({

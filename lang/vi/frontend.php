@@ -7,6 +7,7 @@ return [
         'about' => 'Embera | Giới thiệu',
         'faqs' => 'Embera | Câu hỏi thường gặp',
         'network' => 'Embera | Mạng lưới',
+        'station_list' => 'Embera | Danh sách điểm máy',
         'news' => 'Embera | Tin tức',
         'partner' => 'Embera | Đối tác',
         'product' => 'Embera | Sản phẩm',
@@ -21,8 +22,9 @@ return [
         'partners_networks' => 'Đối tác & Mạng lưới',
         'become_partner' => 'Trở thành đối tác',
         'network' => 'Mạng lưới',
+        'station_list' => 'Danh sách điểm máy',
         'news_events' => 'Tin tức & Sự kiện',
-        'about_us' => 'Giới thiệu',
+        'about_us' => 'Về chúng tôi',
         'faqs' => 'Câu hỏi thường gặp',
         'open_menu' => 'Mở menu',
     ],
@@ -122,8 +124,8 @@ return [
     'pages' => [
         'about' => [
             'hero' => [
-                'title' => 'Về Embera',
-                'excerpt' => 'Embera phát triển hệ sinh thái pin thuê và trạm sạc để phục vụ nhịp sống di động, nhanh và linh hoạt hơn cho người dùng đô thị.',
+                'title' => 'Về chúng tôi',
+                'excerpt' => 'Thương hiệu Việt nhưng luôn sẵn sàng để hòa mình vào dòng chảy toàn cầu!',
             ],
             'sections' => [
                 ['name' => 'Tầm nhìn', 'content' => 'Xây dựng mạng lưới năng lượng di động phủ rộng, dễ tiếp cận và đủ tin cậy để người dùng có thể di chuyển cả ngày mà không bị gián đoạn.'],
@@ -158,8 +160,18 @@ return [
             ],
         ],
         'network' => ['hero' => ['title' => 'Mạng lưới trạm sạc']],
+        'station_list' => [
+            'hero' => ['title' => 'Danh sách điểm máy'],
+            'heading' => 'Danh sách điểm máy',
+            'empty' => 'Hiện chưa có điểm máy đang hoạt động.',
+            'area_count' => ':count tỉnh/thành phố',
+            'station_count' => ':count điểm máy',
+            'map_title' => 'Bản đồ điểm máy',
+            'map_hint' => 'Chọn một điểm bán bên trái để xem vị trí trên bản đồ.',
+            'directions' => 'Chỉ đường',
+        ],
         'news' => [
-            'hero' => ['title' => 'Tin tức'],
+            'hero' => ['title' => 'Tin tức và sự kiện'],
             'articles' => [
                 'Embera mở rộng hệ thống trạm sạc tại khu vực trung tâm',
                 'Pin thuê thông minh và hành vi tiêu dùng mới của người dùng đô thị',

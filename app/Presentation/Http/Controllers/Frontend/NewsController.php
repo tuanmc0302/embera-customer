@@ -55,7 +55,7 @@ class NewsController extends Controller
     private function applyLocale(): string
     {
         $routeName = request()->route()?->getName() ?? '';
-        $locale = str_starts_with($routeName, 'frontend.en.') ? 'en' : 'vi';
+        $locale = str_starts_with($routeName, 'frontend.vi.') ? 'vi' : 'en';
         app()->setLocale($locale);
 
         return $locale;

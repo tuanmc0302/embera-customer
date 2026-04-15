@@ -5,6 +5,7 @@ namespace App\Presentation\Http\Controllers\Frontend;
 use App\Http\Controllers\Controller;
 use App\UseCases\Guide\GetActiveGuideItems;
 use App\UseCases\HomeWidget\GetHomeWidgetsForLocale;
+use App\UseCases\Map\GetActiveShopsGroupedByArea;
 use App\UseCases\Product\GetActiveProductItems;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\View\View;
@@ -15,6 +16,7 @@ class HomeController extends Controller
         private readonly GetHomeWidgetsForLocale $getHomeWidgetsForLocale,
         private readonly GetActiveGuideItems $getActiveGuideItems,
         private readonly GetActiveProductItems $getActiveProductItems,
+        private readonly GetActiveShopsGroupedByArea $getActiveShopsGroupedByArea,
     ) {
     }
 
@@ -26,6 +28,7 @@ class HomeController extends Controller
             'widgets' => $this->homeWidgets(),
             'rentalSteps' => $this->rentalSteps(),
             'stationDesigns' => $this->stationDesigns(),
+            'stationListAreas' => $this->getActiveShopsGroupedByArea->handle(),
         ]);
     }
 
@@ -115,6 +118,6 @@ class HomeController extends Controller
     private function applyLocale(): void
     {
         $routeName = request()->route()?->getName() ?? '';
-        app()->setLocale(str_starts_with($routeName, 'frontend.en.') ? 'en' : 'vi');
+        app()->setLocale(str_starts_with($routeName, 'frontend.vi.') ? 'vi' : 'en');
     }
 }

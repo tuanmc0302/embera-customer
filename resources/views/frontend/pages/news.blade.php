@@ -11,8 +11,8 @@
                 @forelse ($articles as $article)
                     @php
                         $articleUrl = $locale === 'en'
-                            ? route('frontend.en.news.show', $article->slug)
-                            : route('frontend.news.show', $article->slug);
+                            ? route('frontend.news.show', $article->slug)
+                            : route('frontend.vi.news.show', $article->slug);
                     @endphp
                     <div>
                         <div class="uk-cover-container uk-background-muted uk-background-norepeat uk-background-center-center uk-background-cover rounded-20">

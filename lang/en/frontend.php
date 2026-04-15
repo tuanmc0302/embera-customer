@@ -7,6 +7,7 @@ return [
         'about' => 'Embera | About Us',
         'faqs' => 'Embera | FAQs',
         'network' => 'Embera | Network',
+        'station_list' => 'Embera | Station List',
         'news' => 'Embera | News & Events',
         'partner' => 'Embera | Partners',
         'product' => 'Embera | Products',
@@ -21,6 +22,7 @@ return [
         'partners_networks' => 'Partners & Networks',
         'become_partner' => 'Become a partner',
         'network' => 'Network',
+        'station_list' => 'Station List',
         'news_events' => 'News & Events',
         'about_us' => 'About Us',
         'faqs' => 'FAQs',
@@ -100,7 +102,7 @@ return [
             ],
         ],
         'faqs' => [
-            'hero' => ['title' => 'Frequently asked questions'],
+            'hero' => ['title' => 'FAQs'],
             'groups' => [
                 ['title' => 'Using the service', 'items' => [
                     ['question' => 'How do I start renting a power bank?', 'answer' => 'Download the Embera app, create an account, choose a suitable plan, and visit the nearest station to pick up a battery.'],
@@ -113,6 +115,16 @@ return [
             ],
         ],
         'network' => ['hero' => ['title' => 'Charging station network']],
+        'station_list' => [
+            'hero' => ['title' => 'Station list'],
+            'heading' => 'Station list',
+            'empty' => 'No active stations found.',
+            'area_count' => ':count provinces/cities',
+            'station_count' => ':count stations',
+            'map_title' => 'Station map',
+            'map_hint' => 'Select a station on the left to view it on the map.',
+            'directions' => 'Directions',
+        ],
         'news' => [
             'hero' => ['title' => 'News & Events'],
             'articles' => [

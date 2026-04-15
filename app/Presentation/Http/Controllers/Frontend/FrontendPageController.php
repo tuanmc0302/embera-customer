@@ -201,7 +201,7 @@ class FrontendPageController extends Controller
     private function applyLocale(): void
     {
         $routeName = request()->route()?->getName() ?? '';
-        app()->setLocale(str_starts_with($routeName, 'frontend.en.') ? 'en' : 'vi');
+        app()->setLocale(str_starts_with($routeName, 'frontend.vi.') ? 'vi' : 'en');
     }
 
     private function pageTitle(string $pageKey, string $fallback): string

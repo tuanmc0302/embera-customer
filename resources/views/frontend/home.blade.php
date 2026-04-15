@@ -21,7 +21,12 @@
                 @break
 
             @case('network')
-                <x-frontend.home.network :title="$widget['title_override'] ?: null" />
+                {{-- Old network component is hidden on the homepage. --}}
+                {{-- <x-frontend.home.network :title="$widget['title_override'] ?: null" /> --}}
+                <x-frontend.home.station-list
+                    :areas="$stationListAreas"
+                    :title="app()->getLocale() === 'en' ? 'Machine location list' : 'Danh sách điểm máy'"
+                />
                 @break
 
             @case('contact')

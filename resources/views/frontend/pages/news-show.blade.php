@@ -11,15 +11,17 @@
 @section('robots', $article->robots ?: 'index,follow')
 
 @section('content')
-    <section class="news-detail-hero" style="background-image: linear-gradient(180deg, rgba(12, 26, 58, 0.18), rgba(12, 26, 58, 0.62)), url('{{ $article->thumbnail ?: asset('frontend/embera/assets/images/photo.jpg') }}');"></section>
+    <section class="news-detail-banner-static" style="background-image: linear-gradient(180deg, rgba(7, 18, 52, 0.30), rgba(7, 18, 52, 0.78)), url('{{ asset('frontend/embera/assets/images/banner-bg.png') }}');"></section>
 
     <section class="uk-section news-detail-page">
         <div class="uk-container">
             <div class="uk-flex-center" uk-grid>
                 <article class="uk-width-3-4@l">
-                    <h1 class="raleway-700 text-1d4588" style="font-size: clamp(32px, 5vw, 48px); line-height: 1.2;">
-                        {{ $article->title }}
-                    </h1>
+                    @if ($article->thumbnail)
+                        <figure class="news-detail__thumb uk-margin-medium-bottom">
+                            <img src="{{ $article->thumbnail }}" alt="{{ $article->title }}" loading="lazy" decoding="async">
+                        </figure>
+                    @endif
 
                     <div class="uk-margin-top uk-margin-medium-bottom text-1d4588 raleway-600 news-detail__meta">
                         {{ $article->created_at?->format('d/m/Y H:i') }}
@@ -55,8 +57,8 @@
                                 @foreach ($relatedArticles as $relatedArticle)
                                     @php
                                         $relatedUrl = app()->getLocale() === 'en'
-                                            ? route('frontend.en.news.show', $relatedArticle->slug)
-                                            : route('frontend.news.show', $relatedArticle->slug);
+                                            ? route('frontend.news.show', $relatedArticle->slug)
+                                            : route('frontend.vi.news.show', $relatedArticle->slug);
                                     @endphp
                                     <div>
                                         <div class="uk-cover-container uk-background-muted rounded-20">
@@ -78,7 +80,7 @@
 
                     <div class="uk-margin-large-top">
                         @php
-                            $backRoute = app()->getLocale() === 'en' ? route('frontend.en.news') : route('frontend.news');
+                            $backRoute = app()->getLocale() === 'en' ? route('frontend.news') : route('frontend.vi.news');
                         @endphp
                         <a href="{{ $backRoute }}" class="uk-button uk-button-default rounded-10">{{ app()->getLocale() === 'en' ? 'Back to article list' : 'Quay lại danh sách bài viết' }}</a>
                     </div>
@@ -89,15 +91,31 @@
 
     @push('styles')
         <style>
-            .news-detail-hero {
-                min-height: 420px;
-                background-position: center center;
+            .news-detail-banner-static {
+                min-height: 320px;
+                background-position: center;
                 background-repeat: no-repeat;
                 background-size: cover;
             }
 
             .news-detail-page {
                 padding-top: 60px;
+            }
+
+            .news-detail__thumb {
+                margin-left: 0;
+                margin-right: 0;
+                border-radius: 18px;
+                overflow: hidden;
+                border: 1px solid #e2e8f0;
+                box-shadow: 0 12px 30px rgba(23, 44, 85, 0.1);
+            }
+
+            .news-detail__thumb img {
+                display: block;
+                width: 100%;
+                height: auto;
+                object-fit: cover;
             }
 
             .news-detail__meta {
@@ -199,8 +217,8 @@
             }
 
             @media (max-width: 959px) {
-                .news-detail-hero {
-                    min-height: 300px;
+                .news-detail-banner-static {
+                    min-height: 240px;
                 }
 
                 .news-detail-page {

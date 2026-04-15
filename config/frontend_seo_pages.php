@@ -7,7 +7,7 @@ return [
         'route_en' => 'frontend.en.home',
     ],
     'about' => [
-        'title' => 'Giới thiệu',
+        'title' => 'Về chúng tôi',
         'route_vi' => 'frontend.about',
         'route_en' => 'frontend.en.about',
     ],
@@ -32,7 +32,7 @@ return [
         'route_en' => 'frontend.en.network',
     ],
     'news' => [
-        'title' => 'Tin tức',
+        'title' => 'Tin tức và sự kiện',
         'route_vi' => 'frontend.news',
         'route_en' => 'frontend.en.news',
     ],

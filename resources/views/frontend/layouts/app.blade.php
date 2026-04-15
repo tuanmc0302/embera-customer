@@ -1,19 +1,20 @@
 @php
     $currentRouteName = request()->route()?->getName() ?? 'frontend.home';
     $currentRouteParameters = request()->route()?->parameters() ?? [];
-    $isEnglish = str_starts_with($currentRouteName, 'frontend.en.');
-    $currentPage = $isEnglish
-        ? str_replace('frontend.en.', '', $currentRouteName)
+    $isVietnamese = str_starts_with($currentRouteName, 'frontend.vi.');
+    $isEnglish = ! $isVietnamese;
+    $currentPage = $isVietnamese
+        ? str_replace('frontend.vi.', '', $currentRouteName)
         : str_replace('frontend.', '', $currentRouteName);
-    $localizedRouteName = fn (string $page) => ($isEnglish ? 'frontend.en.' : 'frontend.').$page;
-    $englishRouteName = 'frontend.en.'.$currentPage;
-    $vietnameseRouteName = 'frontend.'.$currentPage;
+    $localizedRouteName = fn (string $page) => ($isVietnamese ? 'frontend.vi.' : 'frontend.').$page;
+    $englishRouteName = 'frontend.'.$currentPage;
+    $vietnameseRouteName = 'frontend.vi.'.$currentPage;
     $englishUrl = \Illuminate\Support\Facades\Route::has($englishRouteName)
         ? route($englishRouteName, $currentRouteParameters)
-        : route('frontend.en.home');
+        : route('frontend.home');
     $vietnameseUrl = \Illuminate\Support\Facades\Route::has($vietnameseRouteName)
         ? route($vietnameseRouteName, $currentRouteParameters)
-        : route('frontend.home');
+        : route('frontend.vi.home');
     $seo = \Illuminate\Support\Facades\Schema::hasTable('seo_settings')
         ? \App\Models\SeoSetting::query()
             ->where('page_key', $currentPage)
@@ -35,7 +36,18 @@
             ? 'Embera provides power bank rental solutions and a convenient charging station network for users and businesses.'
             : 'Embera cung cấp giải pháp pin sạc dự phòng và mạng lưới trạm sạc tiện lợi cho người dùng và doanh nghiệp.';
     }
-    $seoTitle = $viewMetaTitle ?: ($seo?->meta_title ?: ($viewTitle ?: __('frontend.meta.default')));
+    $appendBrandToSeoTitle = function (?string $title): string {
+        $normalizedTitle = trim((string) $title);
+
+        if ($normalizedTitle === '') {
+            $normalizedTitle = 'Embera';
+        }
+
+        return str_ends_with($normalizedTitle, ' - Embera') || $normalizedTitle === 'Embera'
+            ? $normalizedTitle
+            : $normalizedTitle.' - Embera';
+    };
+    $seoTitle = $appendBrandToSeoTitle($viewMetaTitle ?: ($seo?->meta_title ?: ($viewTitle ?: __('frontend.meta.default'))));
     $seoDescription = $viewMetaDescription ?: ($seo?->meta_description ?: $fallbackSeoDescription);
     $seoKeywords = $viewMetaKeywords ?: $seo?->meta_keywords;
     $seoOgTitle = $viewOgTitle ?: ($seo?->og_title ?: $seoTitle);
@@ -142,6 +154,7 @@
         .page-shell .footer__quick-links { max-width: 220px; }
         .page-shell .footer__quick-links .footer__top__nav li { margin-bottom: 8px; }
         .page-shell .footer__quick-links .footer__top__nav a { line-height: 1.45; }
+        .page-shell .header { z-index: 2200; }
         .page-shell .header__nav > li.uk-active > a,
         .page-shell .header__nav > li > a:hover,
         .page-shell .header__nav > li > a:focus { color: #f0d53a !important; }
@@ -248,11 +261,12 @@
                                     <li><a href="{{ route($localizedRouteName('service')) }}">{{ __('frontend.nav.service') }}</a></li>
                                 </ul>
                             </li>
-                            <li class="no-click">
+                            <li class="no-click {{ in_array($currentPage, ['partner', 'station-list'], true) ? 'uk-active' : '' }}">
                                 <a href="{{ route($localizedRouteName('partner')) }}">{{ __('frontend.nav.partners_networks') }}</a>
                                 <ul class="sub-menu">
                                     <li><a href="{{ route($localizedRouteName('partner')) }}">{{ __('frontend.nav.become_partner') }}</a></li>
-                                    <li><a href="{{ route($localizedRouteName('network')) }}">{{ __('frontend.nav.network') }}</a></li>
+                                    {{-- Old network route is disabled. Use station-list instead. --}}
+                                    <li><a href="{{ route($localizedRouteName('station-list')) }}">{{ __('frontend.nav.station_list') }}</a></li>
                                 </ul>
                             </li>
                             <li class="{{ $currentPage === 'news' ? 'uk-active' : '' }}"><a href="{{ route($localizedRouteName('news')) }}">{{ __('frontend.nav.news_events') }}</a></li>
@@ -322,7 +336,8 @@
                         <div class="mobile-menu__collapse" id="mobilePartnersMenu">
                             <ul class="mobile-menu__sublist">
                                 <li><a href="{{ route($localizedRouteName('partner')) }}">{{ __('frontend.nav.become_partner') }}</a></li>
-                                <li><a href="{{ route($localizedRouteName('network')) }}">{{ __('frontend.nav.network') }}</a></li>
+                                {{-- Old network route is disabled. Use station-list instead. --}}
+                                <li><a href="{{ route($localizedRouteName('station-list')) }}">{{ __('frontend.nav.station_list') }}</a></li>
                             </ul>
                         </div>
                     </li>
@@ -382,7 +397,8 @@
                                 <li><a href="{{ route($localizedRouteName('product')) }}">{{ __('frontend.nav.product') }}</a></li>
                                 <li><a href="{{ route($localizedRouteName('service')) }}">{{ __('frontend.nav.service') }}</a></li>
                                 <li><a href="{{ route($localizedRouteName('partner')) }}">{{ __('frontend.nav.become_partner') }}</a></li>
-                                <li><a href="{{ route($localizedRouteName('network')) }}">{{ __('frontend.nav.network') }}</a></li>
+                                {{-- Old network route is disabled. Use station-list instead. --}}
+                                <li><a href="{{ route($localizedRouteName('station-list')) }}">{{ __('frontend.nav.station_list') }}</a></li>
                                 <li><a href="{{ route($localizedRouteName('news')) }}">{{ __('frontend.nav.news_events') }}</a></li>
                                 <li><a href="{{ route($localizedRouteName('about')) }}">{{ __('frontend.nav.about_us') }}</a></li>
                                 <li><a href="{{ route($localizedRouteName('faqs')) }}">{{ __('frontend.nav.faqs') }}</a></li>
