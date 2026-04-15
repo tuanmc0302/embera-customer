@@ -1,20 +1,20 @@
 @php
     $currentRouteName = request()->route()?->getName() ?? 'frontend.home';
     $currentRouteParameters = request()->route()?->parameters() ?? [];
-    $isVietnamese = str_starts_with($currentRouteName, 'frontend.vi.');
-    $isEnglish = ! $isVietnamese;
-    $currentPage = $isVietnamese
-        ? str_replace('frontend.vi.', '', $currentRouteName)
+    $isEnglish = str_starts_with($currentRouteName, 'frontend.en.');
+    $isVietnamese = ! $isEnglish;
+    $currentPage = $isEnglish
+        ? str_replace('frontend.en.', '', $currentRouteName)
         : str_replace('frontend.', '', $currentRouteName);
-    $localizedRouteName = fn (string $page) => ($isVietnamese ? 'frontend.vi.' : 'frontend.').$page;
-    $englishRouteName = 'frontend.'.$currentPage;
-    $vietnameseRouteName = 'frontend.vi.'.$currentPage;
+    $localizedRouteName = fn (string $page) => ($isEnglish ? 'frontend.en.' : 'frontend.').$page;
+    $englishRouteName = 'frontend.en.'.$currentPage;
+    $vietnameseRouteName = 'frontend.'.$currentPage;
     $englishUrl = \Illuminate\Support\Facades\Route::has($englishRouteName)
         ? route($englishRouteName, $currentRouteParameters)
-        : route('frontend.home');
+        : route('frontend.en.home');
     $vietnameseUrl = \Illuminate\Support\Facades\Route::has($vietnameseRouteName)
         ? route($vietnameseRouteName, $currentRouteParameters)
-        : route('frontend.vi.home');
+        : route('frontend.home');
     $seo = \Illuminate\Support\Facades\Schema::hasTable('seo_settings')
         ? \App\Models\SeoSetting::query()
             ->where('page_key', $currentPage)

@@ -57,8 +57,8 @@
                                 @foreach ($relatedArticles as $relatedArticle)
                                     @php
                                         $relatedUrl = app()->getLocale() === 'en'
-                                            ? route('frontend.news.show', $relatedArticle->slug)
-                                            : route('frontend.vi.news.show', $relatedArticle->slug);
+                                            ? route('frontend.en.news.show', $relatedArticle->slug)
+                                            : route('frontend.news.show', $relatedArticle->slug);
                                     @endphp
                                     <div>
                                         <div class="uk-cover-container uk-background-muted rounded-20">
@@ -80,7 +80,7 @@
 
                     <div class="uk-margin-large-top">
                         @php
-                            $backRoute = app()->getLocale() === 'en' ? route('frontend.news') : route('frontend.vi.news');
+                            $backRoute = app()->getLocale() === 'en' ? route('frontend.en.news') : route('frontend.news');
                         @endphp
                         <a href="{{ $backRoute }}" class="uk-button uk-button-default rounded-10">{{ app()->getLocale() === 'en' ? 'Back to article list' : 'Quay lại danh sách bài viết' }}</a>
                     </div>

@@ -31,6 +31,6 @@ class StationListController extends Controller
     private function applyLocale(): void
     {
         $routeName = request()->route()?->getName() ?? '';
-        app()->setLocale(str_starts_with($routeName, 'frontend.vi.') ? 'vi' : 'en');
+        app()->setLocale(str_starts_with($routeName, 'frontend.en.') ? 'en' : 'vi');
     }
 }

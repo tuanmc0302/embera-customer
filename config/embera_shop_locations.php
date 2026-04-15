@@ -1,7 +1,7 @@
 <?php
 
 return array (
-  'generated_at' => '2026-04-15 15:25:40',
+  'generated_at' => '2026-04-15 15:50:57',
   'cities' => 
   array (
     0 => 'Hà Nội',

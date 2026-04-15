@@ -129,6 +129,7 @@
                                                         data-shop-address="{{ $shop['address'] }}"
                                                         data-province="{{ $shop['province'] }}"
                                                         data-district="{{ $shop['district'] }}"
+                                                        data-location-key="{{ $shop['district'] }}|||{{ $shop['province'] }}"
                                                     >
                                                         <article class="home-machine-list__card">
                                                             <h3 class="home-machine-list__card-title">{{ $shop['name'] }}</h3>
@@ -271,17 +272,24 @@
                 .toLowerCase();
 
             const setDistrictOptions = () => {
-                const districts = Array.from(new Set(Array.from(triggers)
-                    .map((trigger) => trigger.getAttribute('data-district') || '')
-                    .filter(Boolean)))
-                    .sort((a, b) => a.localeCompare(b));
+                const districts = new Map();
+
+                Array.from(triggers).forEach((trigger) => {
+                    const district = trigger.getAttribute('data-district') || '';
+                    const province = trigger.getAttribute('data-province') || '';
+                    const key = trigger.getAttribute('data-location-key') || '';
+
+                    if (district && province && key && !districts.has(key)) {
+                        districts.set(key, `${district} - ${province}`);
+                    }
+                });
 
                 districtFilter.innerHTML = `<option value="">${@json($labels['district'])}</option>`;
 
-                districts.forEach((district) => {
+                districts.forEach((label, key) => {
                     const option = document.createElement('option');
-                    option.value = district;
-                    option.textContent = district;
+                    option.value = key;
+                    option.textContent = label;
                     districtFilter.appendChild(option);
                 });
             };
@@ -307,12 +315,12 @@
             };
 
             const applyFilter = () => {
-                const district = normalizeAreaText(districtFilter.value || '');
+                const locationKey = normalizeAreaText(districtFilter.value || '');
                 let visibleCount = 0;
 
                 triggers.forEach((trigger) => {
-                    const triggerDistrict = normalizeAreaText(trigger.getAttribute('data-district') || '');
-                    const visible = !district || triggerDistrict === district;
+                    const triggerLocationKey = normalizeAreaText(trigger.getAttribute('data-location-key') || '');
+                    const visible = !locationKey || triggerLocationKey === locationKey;
 
                     trigger.classList.toggle('home-machine-list__is-hidden', !visible);
 

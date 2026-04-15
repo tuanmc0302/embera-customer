@@ -104,6 +104,7 @@ class GetActiveShopsGroupedByArea
             $districtCode = $inferredCodes['district_code'] ?? '';
 
             $grouped[$province] ??= [
+                '_province_name' => $province,
                 '_province_code' => $provinceCode,
                 '_districts' => [],
             ];
@@ -134,6 +135,8 @@ class GetActiveShopsGroupedByArea
         uasort($grouped, fn (array $a, array $b) => $this->compareProvinceGroups(
             $a['_province_code'] ?? '',
             $b['_province_code'] ?? '',
+            $a['_province_name'] ?? '',
+            $b['_province_name'] ?? '',
         ));
 
         $result = [];
@@ -247,8 +250,19 @@ class GetActiveShopsGroupedByArea
         return strnatcasecmp($leftCode, $rightCode);
     }
 
-    private function compareProvinceGroups(string $leftCode, string $rightCode): int
+    private function compareProvinceGroups(string $leftCode, string $rightCode, string $leftName = '', string $rightName = ''): int
     {
+        $leftIsUnknown = $this->isUnknownArea($leftName);
+        $rightIsUnknown = $this->isUnknownArea($rightName);
+
+        if ($leftIsUnknown && ! $rightIsUnknown) {
+            return 1;
+        }
+
+        if (! $leftIsUnknown && $rightIsUnknown) {
+            return -1;
+        }
+
         $leftPriority = $this->provincePriority($leftCode);
         $rightPriority = $this->provincePriority($rightCode);
 
@@ -256,7 +270,13 @@ class GetActiveShopsGroupedByArea
             return $leftPriority <=> $rightPriority;
         }
 
-        return $this->compareAreaGroups($leftCode, $rightCode);
+        $codeCompare = $this->compareAreaGroups($leftCode, $rightCode);
+
+        if ($codeCompare !== 0) {
+            return $codeCompare;
+        }
+
+        return strnatcasecmp($leftName, $rightName);
     }
 
     private function compareShopsByAreaCode(array $left, array $right): int
