@@ -186,9 +186,9 @@ return [
             'intro' => 'Embera tạo ra mô hình hợp tác linh hoạt cho cửa hàng, điểm bán lẻ, địa điểm dịch vụ và các đơn vị muốn gia tăng giá trị trải nghiệm cho khách hàng cuối.',
             'benefits_title' => 'Lợi ích hợp tác cùng Embera',
             'benefits' => [
-                ['title' => 'Tăng lưu lượng khách', 'description' => 'Trạm sạc giúp tạo thêm điểm dừng chân và tăng khả năng khách quay lại.'],
-                ['title' => 'Nâng cấp trải nghiệm', 'description' => 'Khách hàng có thêm tiện ích thực tế ngay tại điểm bán hoặc địa điểm dịch vụ.'],
-                ['title' => 'Dễ triển khai', 'description' => 'Mô hình trạm sạc gọn, đa kích thước và phù hợp với nhiều không gian khác nhau.'],
+                ['title' => 'Tăng trải nghiệm khách hàng', 'description' => 'Nâng tầm trải nghiệm khách hàng ngay tại không gian của Quý Đối Tác với giải pháp sạc pin nhanh, tiện lợi. Đảm bảo kết nối không gián đoạn.'],
+                ['title' => 'Tăng lợi ích kinh doanh', 'description' => 'Tạo thêm nguồn thu từ dịch vụ cho thuê pin & dịch vụ quảng cáo. Mở rộng tệp khách hàng và đồng thời khai thác hệ thống quảng cáo hiệu quả.'],
+                ['title' => 'Hợp tác WIN - WIN', 'description' => 'Hợp tác đôi bên cùng có lợi Tạo mối quan hệ bền vững, dựa trên chính sách chia sẻ chiến lược rõ ràng và minh bạch.'],
             ],
             'open_letter' => 'Thư ngỏ',
         ],

@@ -141,9 +141,9 @@ return [
             'intro' => 'Embera offers a flexible partnership model for stores, retail points, service venues, and businesses that want to improve end-customer experience.',
             'benefits_title' => 'Benefits of partnering with Embera',
             'benefits' => [
-                ['title' => 'Increase foot traffic', 'description' => 'Charging stations create an extra stopping point and encourage customers to return.'],
-                ['title' => 'Improve customer experience', 'description' => 'Customers gain a practical utility right at the store or service location.'],
-                ['title' => 'Easy deployment', 'description' => 'The station model is compact, available in multiple sizes, and suitable for many spaces.'],
+                ['title' => 'Enhance customer experience', 'description' => 'Embera’s power bank rental service helps partners enhance customer experience at locations such as stores, shopping malls, train stations, etc. This creates convenience and increases customer loyalty as they are always guaranteed uninterrupted connectivity.'],
+                ['title' => 'Stable source of passive income', 'description' => 'Embera offers the opportunity to generate passive income through revenue sharing from battery rental services. This allows partners to optimize available space and resources without investing heavily in operating costs.'],
+                ['title' => 'Enhance brand image', 'description' => 'Partnering with a modern technology brand like Embera helps partners demonstrate their commitment to convenience and technology trends, thereby enhancing the brand image as youthful, dynamic and modern in the eyes of customers.'],
             ],
             'open_letter' => 'Open letter',
         ],

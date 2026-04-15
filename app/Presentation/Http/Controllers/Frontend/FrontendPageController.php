@@ -101,7 +101,7 @@ class FrontendPageController extends Controller
             ],
             'benefitsTitle' => __('frontend.pages.partner.benefits_title'),
             'benefits' => trans('frontend.pages.partner.benefits'),
-            'openLetterImage' => asset('frontend/embera/assets/images/photo.jpg'),
+            'openLetterImage' => asset('frontend/embera/assets/documents/cooperation/thungo.png'),
             'proposalText' => app()->getLocale() === 'en' ? 'Proposal for cooperation' : 'Đề xuất hợp tác',
             'formTitle' => app()->getLocale() === 'en' ? 'Contact Embera for cooperation' : 'Liên hệ hợp tác với Embera',
             'proposalText' => app()->getLocale() === 'en' ? 'Propose cooperation' : 'Đề xuất hợp tác',
