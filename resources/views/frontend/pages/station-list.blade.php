@@ -29,9 +29,6 @@
         <div class="uk-container">
             <div class="uk-flex uk-flex-between uk-flex-middle uk-margin-medium-bottom station-list__heading-wrap">
                 <h2 class="station-list__heading uk-margin-remove">{{ __('frontend.pages.station_list.heading') }}</h2>
-                <span id="stationListCounter" class="station-list__counter" data-template="{{ __('frontend.pages.station_list.station_count') }}">
-                    {{ trans_choice('frontend.pages.station_list.station_count', $totalStations, ['count' => $totalStations]) }}
-                </span>
             </div>
 
             @if ($totalStations === 0)
@@ -55,7 +52,6 @@
                                     <section class="station-list__province-group" data-province-group>
                                         <div class="station-list__province-head">
                                             <h3>{{ $province['province'] }}</h3>
-                                            <span>{{ trans_choice('frontend.pages.station_list.station_count', $province['total'], ['count' => $province['total']]) }}</span>
                                         </div>
 
                                         @foreach ($province['districts'] as $district)

@@ -1,14 +1,14 @@
 <?php
 
 return array (
-  'generated_at' => '2026-04-15 15:50:57',
+  'generated_at' => '2026-04-15 16:22:02',
   'cities' => 
   array (
     0 => 'Hà Nội',
     1 => 'Bắc Ninh',
-    2 => 'Hải Dương',
-    3 => 'Hải Phòng',
-    4 => 'Hà Nam',
+    2 => 'Hà Nam',
+    3 => 'Hải Dương',
+    4 => 'Hải Phòng',
     5 => 'Khác',
   ),
   'districts' => 
@@ -17,15 +17,17 @@ return array (
     array (
       0 => 'Ba Đình',
       1 => 'Cầu Giấy',
-      2 => 'Đống Đa',
-      3 => 'Hai Bà Trưng',
+      2 => 'Hai Bà Trưng',
+      3 => 'Hoàn Kiếm',
       4 => 'Hà Đông',
-      5 => 'Hoài Đức',
-      6 => 'Hoàn Kiếm',
-      7 => 'Nội Bài',
-      8 => 'Ngã Tư Sở',
-      9 => 'Từ Liêm',
-      10 => 'Thanh Xuân',
+      5 => 'Nam Từ Liêm',
+      6 => 'Thanh Xuân',
+      7 => 'Thuỵ Khuê',
+      8 => 'Thái Hà',
+      9 => 'Tây Hồ',
+      10 => 'Ô Chợ Dừa',
+      11 => 'Đống Đa',
+      12 => 'Khác',
     ),
     'Bắc Ninh' => 
     array (
@@ -34,25 +36,26 @@ return array (
       2 => 'Thị Cầu',
       3 => 'Võ Cường',
     ),
-    'Hải Dương' => 
-    array (
-      0 => 'Thành phố Hải Dương',
-    ),
-    'Hải Phòng' => 
-    array (
-      0 => 'An Dương',
-      1 => 'Hồng Bàng',
-      2 => 'Hồ Sen Mới',
-      3 => 'Lê Chân',
-      4 => 'Ngô Quyền',
-    ),
     'Hà Nam' => 
     array (
       0 => 'Kim Bảng',
     ),
+    'Hải Dương' => 
+    array (
+      0 => 'Thanh Trung',
+      1 => 'Khác',
+    ),
+    'Hải Phòng' => 
+    array (
+      0 => 'Hồng Bàng',
+      1 => 'Lê Chân',
+      2 => 'Khác',
+    ),
     'Khác' => 
     array (
-      0 => 'Khác',
+      0 => 'Mai Dịch',
+      1 => 'Yên Hoà',
+      2 => 'Khác',
     ),
   ),
 );
