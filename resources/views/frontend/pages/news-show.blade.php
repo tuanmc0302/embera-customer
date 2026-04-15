@@ -97,6 +97,10 @@
                 background-repeat: no-repeat;
                 background-size: cover;
             }
+            [role="img"] {
+                width: 20px;
+                height: 20px;
+            }
 
             .news-detail-page {
                 padding-top: 60px;
