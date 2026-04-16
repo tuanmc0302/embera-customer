@@ -91,6 +91,17 @@ class EloquentNewsArticleRepository implements NewsArticleRepositoryInterface
             ->first();
     }
 
+    public function findPublishedBySlug(string $slug): ?NewsArticle
+    {
+        return NewsArticle::query()
+            ->with('category')
+            ->where('slug', $slug)
+            ->where('status', true)
+            ->where('display_status', true)
+            ->orderByRaw("CASE WHEN locale = 'vi' THEN 0 ELSE 1 END")
+            ->first();
+    }
+
     public function getRelatedPublishedArticles(NewsArticle $article, int $limit = 3): Collection
     {
         if (! $article->category_id) {

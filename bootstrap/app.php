@@ -3,6 +3,7 @@
 use App\Http\Middleware\EnsureAdminTwoFactorAuthenticated;
 use App\Http\Middleware\AddSecurityHeaders;
 use App\Http\Middleware\EnsureUserHasPermission;
+use App\UseCases\News\FindPublishedNewsArticleBySlug;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -21,6 +22,18 @@ return Application::configure(basePath: dirname(__DIR__))
 
             Route::middleware('web')
                 ->group(base_path('routes/admin.php'));
+
+            Route::middleware('web')
+                ->get('/{slug}', function (string $slug, FindPublishedNewsArticleBySlug $findPublishedNewsArticleBySlug) {
+                    abort_if(in_array($slug, ['admin', 'en', 'vi'], true), 404);
+
+                    $article = $findPublishedNewsArticleBySlug->handle($slug);
+
+                    abort_if(! $article, 404);
+
+                    return redirect()->route('frontend.news.show', $article->slug, 301);
+                })
+                ->where('slug', '[A-Za-z0-9-]+');
         },
     )
     ->withMiddleware(function (Middleware $middleware) {

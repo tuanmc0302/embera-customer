@@ -24,5 +24,7 @@ interface NewsArticleRepositoryInterface
 
     public function findPublishedByLocaleAndSlug(string $locale, string $slug): ?NewsArticle;
 
+    public function findPublishedBySlug(string $slug): ?NewsArticle;
+
     public function getRelatedPublishedArticles(NewsArticle $article, int $limit = 3): Collection;
 }

@@ -4,7 +4,19 @@ use App\Presentation\Http\Controllers\Frontend\FrontendPageController;
 use App\Presentation\Http\Controllers\Frontend\HomeController;
 use App\Presentation\Http\Controllers\Frontend\NewsController;
 use App\Presentation\Http\Controllers\Frontend\StationListController;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
+
+Route::get('/vi/{path?}', function (Request $request, ?string $path = null) {
+    $target = '/'.ltrim((string) $path, '/');
+    $query = $request->getQueryString();
+
+    if ($query) {
+        $target .= '?'.$query;
+    }
+
+    return redirect($target, 301);
+})->where('path', '.*');
 
 Route::get('/', HomeController::class)->name('frontend.home');
 Route::get('/gioi-thieu', [FrontendPageController::class, 'about'])->name('frontend.about');
