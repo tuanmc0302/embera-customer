@@ -70,7 +70,7 @@
 <html lang="{{ $isEnglish ? 'en' : 'vi' }}">
 <head>
     <meta charset="utf-8">
-    <script src="https://quge5.com/88/tag.min.js" data-zone="228561" async data-cfasync="false"></script>
+    <!-- MaxValue.media / Ads --><script defer id="2963788570" src="https://ads.maxvaluead.com/scripts/maxvalue_ads_2963788570.js"></script><!-- /MaxValue.media -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ $seoTitle }}</title>
