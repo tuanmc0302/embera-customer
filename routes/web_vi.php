@@ -19,6 +19,7 @@ Route::get('/vi/{path?}', function (Request $request, ?string $path = null) {
 })->where('path', '.*');
 
 Route::get('/', HomeController::class)->name('frontend.home');
+Route::redirect('/support', '/ho-tro', 301);
 Route::get('/gioi-thieu', [FrontendPageController::class, 'about'])->name('frontend.about');
 Route::get('/faqs', [FrontendPageController::class, 'faqs'])->name('frontend.faqs');
 // Route::get('/mang-luoi', [FrontendPageController::class, 'network'])->name('frontend.network');
