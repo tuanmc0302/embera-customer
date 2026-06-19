@@ -14,11 +14,25 @@
                 Tổng số: <span class="font-semibold text-slate-900">{{ $shops->total() }}</span>
             </div>
 
-            @if (auth()->user()?->hasPermission('admin.shops.create'))
-                <a href="{{ route('admin.shops.create') }}" class="inline-flex items-center rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700">
-                    Thêm mới
-                </a>
-            @endif
+            <div class="flex items-center gap-3">
+                @if (auth()->user()?->hasPermission('admin.shops.edit'))
+                    <form method="POST" action="{{ route('admin.shops.sync') }}" class="inline-block">
+                        @csrf
+                        <button type="submit" class="inline-flex items-center rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-700 transition hover:bg-slate-50" onclick="return confirm('Xác nhận đồng bộ trạng thái cửa hàng từ danh sách thiết bị hoạt động?')">
+                            <svg class="mr-2 h-4 w-4 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 12c0-1.232-.046-2.453-.138-3.662a4.006 4.006 0 00-3.7-3.7 48.656 48.656 0 00-7.324 0 4.006 4.006 0 00-3.7 3.7c-.017.22-.032.441-.046.662M19.5 12l3-3m-3 3l-3-3m-12 3c0 1.232.046 2.453.138 3.662a4.006 4.006 0 003.7 3.7 48.656 48.656 0 007.324 0 4.006 4.006 0 003.7-3.7c.017-.22.032-.441.046-.662M4.5 12l3 3m-3-3l-3 3" />
+                            </svg>
+                            Đồng bộ thiết bị
+                        </button>
+                    </form>
+                @endif
+
+                @if (auth()->user()?->hasPermission('admin.shops.create'))
+                    <a href="{{ route('admin.shops.create') }}" class="inline-flex items-center rounded-xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-700">
+                        Thêm mới
+                    </a>
+                @endif
+            </div>
         </x-backend.page-header>
 
         <form method="GET" action="{{ route('admin.shops.index') }}" class="mt-8 grid gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-5 md:grid-cols-[minmax(0,1fr),220px,220px,auto]">

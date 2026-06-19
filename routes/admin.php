@@ -94,6 +94,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
                 ->group(function () {
                     Route::get('/shops/{shop}/edit', 'edit')->name('shops.edit');
                     Route::put('/shops/{shop}', 'update')->name('shops.update');
+                    Route::post('/shops/sync', 'sync')->name('shops.sync');
                 });
             Route::delete('/shops/{shop}', [ShopController::class, 'destroy'])
                 ->middleware('permission:admin.shops.delete')
