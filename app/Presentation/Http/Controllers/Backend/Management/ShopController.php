@@ -67,8 +67,14 @@ class ShopController extends BackendController
             // Nhóm thiết bị theo shop_code và kiểm tra có thiết bị online
             $deviceShops = collect($devices)
                 ->groupBy('shop_code')
-                ->map(function ($items) {
+                ->map(function ($items, $shopId) {
                     $hasOnline = $items->contains(fn ($d) => ($d['status'] ?? '') === 'online');
+
+                    // Mặc định tắt shop CN18075 VN18367
+                    if (in_array($shopId, ['CN18075', 'VN18367'])) {
+                        $hasOnline = false;
+                    }
+
                     $name = $items->first()['shop_name'] ?? 'Cửa hàng mới';
                     return [
                         'available' => $hasOnline ? 1 : 0,
